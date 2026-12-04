@@ -291,10 +291,93 @@ const github = repo => [
   {name: "View on GitHub", url: `https://github.com/harshit3355/${repo}`}
 ];
 
+// Code published for reading only (all rights reserved): link the source, never "install" or "use".
+const source = repo => [
+  {name: "Source on GitHub", url: `https://github.com/harshit3355/${repo}`}
+];
+
 const bigProjects = {
   title: "Projects",
   subtitle: "INFRASTRUCTURE I HAVE BUILT IN THE OPEN",
   projects: [
+    {
+      projectName: emoji("🔁 kql-cutover"),
+      image: require("./assets/images/tool-kql-cutover.webp"),
+      imageAlt:
+        "kql-cutover infographic: wrong rewrites in 956 public queries, 163 for the migration guide as find-and-replace, 32 for a naive sed, 1 for kql-cutover",
+      projectDesc:
+        "C# · Kusto.Language · Azure Monitor · Terraform / Bicep. Moves KQL alert rules, workbooks and saved searches off the legacy Azure Container Apps log tables, rewriting each query on Kusto's semantic model and proving it row by row on the local Kusto emulator. On 956 public queries: 1 wrong rewrite (a tie in arg_max, checked by hand), against 163 for the migration guide applied as find-and-replace and 32 for a naive sed; 212 refused with the reason. Synthetic rows on the emulator, not a live workspace.",
+      footerLink: source("kql-cutover")
+    },
+    {
+      projectName: emoji("🔏 sigverify-conformance"),
+      image: require("./assets/images/tool-sigverify-conformance.webp"),
+      imageAlt:
+        "sigverify-conformance infographic: matrix of admission verdicts, 108 of 112 correct, 2 false accepts and 2 false rejects",
+      projectDesc:
+        "Kyverno · sigstore policy-controller · cosign · kind. Checks whether Kubernetes admission controllers admit exactly the images cosign verify accepts, in every format cosign v2 and v3 sign in, on two registries. 108 of 112 verdicts correct: 2 false accepts (Kyverno v1.20.0 ignores a keyless identity pinned only by subjectExpression) and 2 false rejects (policy-controller v0.15.1 refuses cosign v3's default key-signed bundle). kind cluster with a local test CA, no public Sigstore.",
+      footerLink: source("sigverify-conformance")
+    },
+    {
+      projectName: emoji("💰 budgetproof"),
+      image: require("./assets/images/tool-budgetproof.webp"),
+      imageAlt:
+        "budgetproof infographic: a 30-request burst at a 10-request cap, 10 served with reservation on, 30 served (3x the cap) with it off",
+      projectDesc:
+        "Go · LiteLLM · Docker Compose · Redis · Postgres · Toxiproxy. A test harness that replays LiteLLM budget-cap failures (concurrent bursts, evicted spend counters, a stalled database) against a pinned image and config, and checks spend against what a local fake provider served. LiteLLM v1.111.0 with the default config held all four invariants in 25 of 25 repeats; with budget reservation off, a 30-request burst at a 10-request cap spent 3x the cap in 5 of 5. One replica, laptop scale.",
+      footerLink: source("budgetproof")
+    },
+    {
+      projectName: emoji("🚦 argocd-crd-health"),
+      image: require("./assets/images/tool-argocd-crd-health.webp"),
+      imageAlt:
+        "argocd-crd-health infographic: on unseen kinds, 314 of 458 failed or in-progress objects surfaced that Argo CD shows as fine today",
+      projectDesc:
+        "Go · Argo CD · Lua health checks · kind. Finds the custom resource kinds Argo CD has no health check for and generates one generic, conventions-based check per kind, so sync waves wait for them. On 152 kinds it never saw (734 objects from Argo CD v3.6.2's own test fixtures) it surfaces 131 of 218 failures and 183 of 240 in-progress objects that Argo CD shows as fine today, at the cost of 27 false alarms in 217 healthy objects.",
+      footerLink: source("argocd-crd-health")
+    },
+    {
+      projectName: emoji("⏱️ keda-scaler-wait-slo"),
+      image: require("./assets/images/tool-keda-scaler-wait-slo.webp"),
+      imageAlt:
+        "keda-scaler-wait-slo infographic: replica-hours against lateness, 98,531 for this scaler, 106,856 for KEDA queue-length scaling, 150,784 for an HPA CPU target",
+      projectDesc:
+        "Go · KEDA external scaler · Prometheus · queueing theory. Scales queue workers to a wait-time target (at most 1% of messages waiting over 30 s) instead of messages per replica. On 225 million messages from 306 held-out queue-triggered functions it matched KEDA queue-length scaling's lateness with 98,531 replica-hours against 106,856 (+8.4%), and 150,784 (+53%) for an HPA CPU target. Simulated HPA loop over a public trace; it loses when the wait target is no longer than pod start-up.",
+      footerLink: source("keda-scaler-wait-slo")
+    },
+    {
+      projectName: emoji("📈 kubectl-hpa-tune"),
+      image: require("./assets/images/tool-kubectl-hpa-tune.webp"),
+      imageAlt:
+        "kubectl-hpa-tune infographic: against the Kubernetes default, tuned per service -30.7% scale events, common practice -25.2%",
+      projectDesc:
+        "Go · kubectl plugin · HPA controller simulator · Prometheus. Recommends an HPA spec.behavior for one workload by replaying its own CPU history through a simulator of the HPA controller. On 722 held-out services from Alibaba's 2022 trace, scale events per hour fell 30.7% against the Kubernetes default; a fixed common-practice setting did about as well (25.2%, with less under-provisioning). On a real HPA in kind: 12 scale events with the default, 3 tuned.",
+      footerLink: source("kubectl-hpa-tune")
+    },
+    {
+      projectName: emoji("🧮 vpa-recommender-oom-budget"),
+      image: require("./assets/images/tool-vpa-recommender-oom-budget.webp"),
+      imageAlt:
+        "vpa-recommender-oom-budget infographic: OOM kills per container-day asked against got, from 0.1 down to 0.001",
+      projectDesc:
+        "Go · Vertical Pod Autoscaler · Prometheus · kind. An alternative VPA recommender: you set an OOM-kill budget and it sizes each container's memory to meet it. On 3,179 held-out tasks from Google's public Borg trace, asked for 0.01 OOM kills per container-day and got 0.0101; asked 0.003, got 0.0030. It saves no memory against VPA at the same OOM rate. Apache-2.0, v0.1.0 released with binaries, a container image and SLSA build provenance.",
+      footerLink: [
+        ...github("vpa-recommender-oom-budget"),
+        {
+          name: "Release v0.1.0",
+          url: "https://github.com/harshit3355/vpa-recommender-oom-budget/releases/tag/v0.1.0"
+        }
+      ]
+    },
+    {
+      projectName: emoji("🔍 azure-whatif-filter"),
+      image: require("./assets/images/tool-azure-whatif-filter.webp"),
+      imageAlt:
+        "azure-whatif-filter infographic: a what-if diff with noise lines dropped and a real SKU change kept; 0 of 23 real changes hidden",
+      projectDesc:
+        "Go · Azure Resource Manager what-if · Bicep · GitHub Actions. Removes noise from az deployment what-if output only where a rule backed by a cited issue allows it, keeps every line no rule matches, and exits 2 when real changes remain. On public what-if recordings and documentation examples it hid 0 of 23 real property changes and removed 2 of 7 noise lines. An earlier rule set hid 1 real change on held-out issues and was narrowed since. No live Azure.",
+      footerLink: source("azure-whatif-filter")
+    },
     {
       projectName: emoji("🛡️ Policy Synapse"),
       projectDesc:

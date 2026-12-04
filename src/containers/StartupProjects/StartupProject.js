@@ -47,7 +47,8 @@ export default function StartupProject() {
                     <div className="project-image">
                       <img
                         src={project.image}
-                        alt={project.projectName}
+                        alt={project.imageAlt || ""}
+                        loading="lazy"
                         className="card-image"
                       ></img>
                     </div>

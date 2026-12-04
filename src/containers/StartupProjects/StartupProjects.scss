@@ -51,11 +51,15 @@
 }
 .project-image {
   position: relative;
-  height: 250px;
   overflow: hidden;
   display: flex;
   justify-content: center;
   align-items: center;
+}
+// Project images are 16:9 infographics: fill the card width so they stay legible.
+.project-image .card-image {
+  width: 100%;
+  border-radius: 6px;
 }
 
 .projects-container {
