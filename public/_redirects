@@ -1,0 +1,8 @@
+# No catch-all on purpose: unknown paths get 404.html with a 404 status.
+# About lives at "/" and has no sub-pages; its old sections moved.
+/about          /                         301
+/about/certs    /resume/certifications/   301
+/about/stats    /                         301
+/about/scope    /resume/skills/           301
+# Resume tabs share the Resume page HTML
+/resume/*       /resume/index.html        200

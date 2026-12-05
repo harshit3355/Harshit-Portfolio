@@ -1,0 +1,88 @@
+// Writing: one dated list. Title and date on a line, the repo chip under it.
+.posts {
+  margin-top: 24px;
+  list-style: none;
+  border-top: 1px solid var(--border);
+}
+
+.post {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 6px;
+  min-height: 56px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.post__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+}
+
+.post__title {
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.45;
+  text-decoration: none;
+
+  &:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+}
+
+.post__date {
+  flex: none;
+  color: var(--text-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+
+.post__chip {
+  padding: 2px 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-decoration: none;
+
+  &:hover {
+    border-color: var(--border-strong);
+    color: var(--text);
+  }
+
+  &--tool {
+    border-color: var(--tool-hue);
+    background: color-mix(in srgb, var(--tool-hue) 12%, transparent);
+    color: var(--tool-hue);
+
+    &:hover {
+      border-color: var(--tool-hue);
+      color: var(--tool-hue);
+      text-decoration: underline;
+    }
+  }
+}
+
+@media (pointer: coarse) {
+  .post__chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+  }
+}
+
+@media (max-width: 699px) {
+  .post__head {
+    flex-direction: column;
+    gap: 2px;
+  }
+}

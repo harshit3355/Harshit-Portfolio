@@ -1,0 +1,74 @@
+.compare {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+}
+
+.compare__caption {
+  caption-side: top;
+  padding-bottom: 10px;
+  color: var(--text-subtle);
+  font: 500 0.75rem/1.4 var(--font-mono);
+  text-align: left;
+}
+
+.compare__row th {
+  width: 40%;
+  padding: 4px 12px 4px 0;
+  color: var(--text-muted);
+  font-weight: 400;
+  text-align: left;
+}
+
+.compare__row td {
+  padding: 4px 0;
+}
+
+.compare__bar {
+  position: relative;
+  display: block;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--surface-3);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: max(var(--w), 3px);
+    border-radius: inherit;
+    background: var(--border-strong);
+  }
+}
+
+// .compare__row raises specificity over `.compare__row td` above.
+.compare__row .compare__value {
+  width: 1%;
+  padding-left: 10px;
+  font: 500 0.8125rem/1 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.compare__row--ours {
+  th {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .compare__bar::before {
+    background: var(--tool-hue);
+  }
+
+  .compare__value {
+    color: var(--tool-hue);
+  }
+}
+
+@media (max-width: 479px) {
+  .compare__row th {
+    width: 46%;
+  }
+}

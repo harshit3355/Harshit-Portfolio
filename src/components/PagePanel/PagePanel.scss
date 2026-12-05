@@ -1,0 +1,60 @@
+.panel {
+  padding: 32px 36px 40px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  animation: page-in 0.15s ease-out;
+}
+
+// Light: lifted off the backdrop's sky (dark needs no shadow).
+[data-theme="light"] .panel {
+  box-shadow: var(--shadow);
+}
+
+.panel__head {
+  margin-bottom: 24px;
+}
+
+.panel__path {
+  margin-bottom: 8px;
+  color: var(--text-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+
+  a {
+    color: var(--accent);
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.panel__title {
+  font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+
+  &:focus {
+    outline: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 4px;
+  }
+}
+
+@media (max-width: 899px) {
+  .panel {
+    padding: 22px 16px 28px;
+    border-radius: var(--radius);
+  }
+
+  .panel__head {
+    margin-bottom: 18px;
+  }
+}

@@ -1,0 +1,83 @@
+// Education and certification cards
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  list-style: none;
+}
+
+.info-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+
+  &--award {
+    border-color: var(--accent-soft);
+    background: linear-gradient(160deg, var(--accent-soft), transparent 60%),
+      var(--surface-2);
+  }
+}
+
+.info-card__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.info-card__title {
+  font-size: 0.98rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.info-card__sub {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+// "Valid to Sep 2029", from the Credly or verify page expiry.
+.info-card__valid {
+  margin-top: -4px;
+  color: var(--text-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.info-card__text {
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.info-card__links {
+  display: flex;
+  gap: 14px;
+  margin-top: auto;
+  padding-top: 4px;
+  list-style: none;
+}
+
+// 40px accent icon tile (certification badges, About scope rows)
+.icon-tile {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--accent-line);
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+@media (max-width: 699px) {
+  .card-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

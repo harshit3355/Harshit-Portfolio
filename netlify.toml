@@ -1,2 +1,18 @@
+[build]
+  command = "REACT_APP_COMMIT=$COMMIT_REF REACT_APP_BUILD_TIME=$(date -u +%FT%TZ) npm run build"
+  publish = "build"
+
 [build.environment]
   SECRETS_SCAN_OMIT_KEYS = "GITHUB_USERNAME,MEDIUM_USERNAME"
+
+# Hashed build files never change.
+[[headers]]
+  for = "/static/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Self-hosted Geist fonts. Rename a file if the font ever changes.
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

@@ -1,0 +1,193 @@
+.contact__direct {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 28px;
+  list-style: none;
+}
+
+// The email card holds two controls (the mailto link and Copy), so the card
+// is the <li> and the link fills it.
+.contact-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 100%;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color 0.15s ease;
+
+  &:hover {
+    border-color: var(--accent);
+  }
+}
+
+.contact-card--email {
+  &:hover {
+    border-color: var(--border-strong);
+  }
+
+  .copy-btn {
+    margin-left: auto;
+  }
+}
+
+.contact-card__link {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+
+  &:hover .contact-card__value {
+    color: var(--accent);
+  }
+}
+
+.contact-card__icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.contact-card__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+// Wraps only at the <wbr> after the "@".
+.contact-card__value {
+  font-size: 0.98rem;
+  font-weight: 600;
+  overflow-wrap: normal;
+}
+
+.contact__profiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  list-style: none;
+}
+
+.profile-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color 0.15s ease;
+
+  &:hover {
+    border-color: var(--accent);
+
+    .profile-link__arrow {
+      color: var(--accent);
+    }
+  }
+}
+
+.profile-link__icon {
+  flex: none;
+  color: var(--text-muted);
+}
+
+.profile-link:hover .profile-link__icon {
+  color: var(--accent);
+}
+
+// Coding practice: one line of links under the profile cards.
+.contact__practice {
+  margin-top: 16px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 2;
+}
+
+.practice-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent);
+  text-decoration: none;
+  white-space: nowrap;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.practice-link__icon {
+  color: var(--text-muted);
+}
+
+@media (pointer: coarse) {
+  .practice-link {
+    min-height: 32px;
+  }
+}
+
+.profile-link__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.profile-link__name {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.profile-link__url {
+  overflow: hidden;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.profile-link__arrow {
+  flex: none;
+  color: var(--text-subtle);
+}
+
+// Phones: one column. The whole card is the link, so the arrow goes and the
+// URL gets its width.
+@media (max-width: 699px) {
+  .contact__direct,
+  .contact__profiles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  // Copy goes under the address.
+  .contact-card--email {
+    flex-wrap: wrap;
+
+    .copy-btn {
+      margin-left: 58px;
+    }
+  }
+
+  .profile-link__arrow {
+    display: none;
+  }
+}

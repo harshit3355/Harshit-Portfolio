@@ -1,0 +1,376 @@
+// Fixed decoration layer behind everything. Colours come from the theme
+// tokens in App.scss, so it follows the dark and light themes.
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  --sky-top: #111113;
+  --sky-horizon: #1b1e3d;
+  --sky-ground: #121326;
+  --sky-glow: rgba(158, 177, 255, 0.07);
+  --pool-a: rgba(158, 177, 255, 0.14);
+  --pool-b: rgba(11, 216, 182, 0.12);
+  --pool-c: rgba(158, 177, 255, 0.16);
+}
+
+// The sky as the 3D scene draws it (PALETTE in deployLoop.js), for the
+// poster: the page colour at the top to indigo at the horizon band (72%),
+// the ground under it, a glow along the band and light pools behind the
+// gutters and the cluster. The scene paints its own once it runs.
+.backdrop__glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+      60vh 60vh at 8% 30%,
+      var(--pool-a),
+      30%,
+      transparent
+    ),
+    radial-gradient(60vh 60vh at 94% 50%, var(--pool-b), 30%, transparent),
+    radial-gradient(50vh 50vh at 14% 86%, var(--pool-c), 30%, transparent),
+    linear-gradient(transparent 64%, var(--sky-glow) 72%, transparent 80%),
+    linear-gradient(
+      var(--sky-top),
+      51%,
+      var(--sky-horizon) 72%,
+      var(--sky-ground)
+    );
+  transition: opacity 600ms ease;
+}
+
+// Light: the light scene's sky (horizon at 55%) and its three pools.
+[data-theme="light"] .backdrop__glow {
+  background: radial-gradient(
+      520px 420px at 12% 6%,
+      rgba(58, 91, 199, 0.1),
+      transparent 70%
+    ),
+    radial-gradient(
+      600px 480px at 96% 100%,
+      rgba(163, 72, 90, 0.08),
+      transparent 70%
+    ),
+    radial-gradient(
+      420px 360px at 8% 80%,
+      rgba(11, 216, 182, 0.07),
+      transparent 70%
+    ),
+    linear-gradient(180deg, #d9e0f2 0%, #e9edf7 55%, #dfe3ec 100%);
+}
+
+.backdrop__grid {
+  position: absolute;
+  inset: 0;
+}
+
+.backdrop__lattice {
+  fill: none;
+  stroke: var(--iso-line);
+  stroke-width: 1;
+}
+
+// The lattice fades out away from the two corners that carry the shapes.
+.backdrop__grid {
+  -webkit-mask-image: radial-gradient(45% 60% at 0% 100%, #000, transparent 72%),
+    radial-gradient(50% 50% at 100% 100%, #000, transparent 72%),
+    linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35));
+  mask-image: radial-gradient(45% 60% at 0% 100%, #000, transparent 72%),
+    radial-gradient(50% 50% at 100% 100%, #000, transparent 72%),
+    linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35));
+}
+
+// Cluster (bottom-left under the sticky nav from 1100px, top-left below that)
+// and shards (bottom-right, desktop only).
+.backdrop__cluster,
+.backdrop__shards {
+  position: absolute;
+  height: auto;
+}
+
+.backdrop__cluster {
+  top: auto;
+  bottom: 16px;
+  left: -24px;
+  width: min(420px, 30vw);
+}
+
+.backdrop__shards {
+  right: 0;
+  bottom: 0;
+  width: min(360px, 28vw);
+}
+
+// The 3D scene (three.js, drawn by a worker): the whole viewport, behind
+// the opaque cards, with its own sky. Once it runs, the poster sky, the
+// shapes and the lattice go.
+.backdrop__loop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 600ms ease;
+}
+
+.backdrop__grid,
+.backdrop__cluster,
+.backdrop__shards {
+  transition: opacity 400ms ease;
+}
+
+.backdrop--live {
+  .backdrop__loop {
+    opacity: 1;
+  }
+
+  .backdrop__glow,
+  .backdrop__grid,
+  .backdrop__cluster,
+  .backdrop__shards {
+    opacity: 0;
+  }
+}
+
+@media not all and (min-width: 1100px) and (min-height: 660px) {
+  .backdrop__loop {
+    display: none;
+  }
+}
+
+// Tooltip for the object under the pointer; loopHost.js sets its position.
+.backdrop__tip {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 40;
+  display: grid;
+  gap: 2px;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  font-size: 12px;
+  color: var(--text);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 120ms ease;
+
+  &--on {
+    opacity: 1;
+  }
+
+  span {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  span:empty {
+    display: none;
+  }
+}
+
+.backdrop-dragging,
+.backdrop-dragging * {
+  cursor: grabbing !important;
+  user-select: none;
+}
+
+// Facets: fill-opacity per face and half, dark values first.
+// (top a/b, left a/b, right a/b) for accent and warm, dark and light.
+$facet-opacity: (
+  accent: (
+    dark: (
+      top-a: 0.34,
+      top-b: 0.28,
+      left-a: 0.2,
+      left-b: 0.16,
+      right-a: 0.1,
+      right-b: 0.08
+    ),
+    light: (
+      top-a: 0.22,
+      top-b: 0.18,
+      left-a: 0.13,
+      left-b: 0.1,
+      right-a: 0.07,
+      right-b: 0.05
+    )
+  ),
+  warm: (
+    dark: (
+      top-a: 0.5,
+      top-b: 0.42,
+      left-a: 0.32,
+      left-b: 0.26,
+      right-a: 0.18,
+      right-b: 0.14
+    ),
+    light: (
+      top-a: 0.3,
+      top-b: 0.25,
+      left-a: 0.19,
+      left-b: 0.15,
+      right-a: 0.1,
+      right-b: 0.08
+    )
+  )
+);
+
+.facet--accent {
+  fill: var(--facet);
+}
+
+.facet--warm {
+  fill: var(--facet-warm);
+}
+
+@each $tone, $themes in $facet-opacity {
+  @each $part, $value in map-get($themes, dark) {
+    .facet--#{$tone}.facet--#{$part} {
+      fill-opacity: $value;
+    }
+  }
+  @each $part, $value in map-get($themes, light) {
+    [data-theme="light"] .facet--#{$tone}.facet--#{$part} {
+      fill-opacity: $value;
+    }
+  }
+}
+
+.iso__edge {
+  fill: none;
+  stroke: var(--facet-edge);
+  stroke-width: 1;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+
+  &--dashed {
+    stroke-dasharray: 4 4;
+  }
+}
+
+.iso__trace {
+  fill: none;
+  stroke: var(--topo-line);
+  stroke-width: 1.25;
+}
+
+// A short round dash that runs along the trace: the "packet".
+.iso__packet {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-dasharray: 6 994;
+  stroke-dashoffset: 1000;
+  animation: topo-packet 12s linear infinite;
+}
+
+@keyframes topo-packet {
+  from {
+    stroke-dashoffset: 1000;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.iso__led {
+  fill: var(--topo-node);
+
+  &--live {
+    fill: var(--success);
+    animation: led 2.4s ease-in-out infinite;
+  }
+}
+
+@keyframes led {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+$shard-opacity: (
+  accent-a: 0.16,
+  accent-b: 0.1,
+  accent-c: 0.06,
+  warm-a: 0.22,
+  warm-b: 0.14
+);
+
+@each $tone, $value in $shard-opacity {
+  .shard--#{$tone} {
+    fill: if(str-index($tone, "warm"), var(--facet-warm), var(--facet));
+    fill-opacity: $value;
+  }
+
+  [data-theme="light"] .shard--#{$tone} {
+    fill-opacity: $value * 0.65;
+  }
+}
+
+.shard--outline {
+  fill: none;
+  stroke: var(--facet-edge);
+}
+
+@media (max-width: 1099px) {
+  .backdrop__cluster {
+    top: -24px;
+    bottom: auto;
+    left: -32px;
+    width: 44vw;
+  }
+
+  .backdrop__shards {
+    display: none;
+  }
+
+  .backdrop__grid {
+    -webkit-mask-image: radial-gradient(60% 55% at 0% 0%, #000, transparent 72%),
+      linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35));
+    mask-image: radial-gradient(60% 55% at 0% 0%, #000, transparent 72%),
+      linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35));
+  }
+}
+
+@media (max-width: 699px) {
+  .backdrop__cluster {
+    top: -36px;
+    left: -40px;
+    width: 58vw;
+    opacity: 0.55;
+  }
+
+  .backdrop__grid {
+    -webkit-mask-image: radial-gradient(70% 40% at 0 0, #000, transparent 72%);
+    mask-image: radial-gradient(70% 40% at 0 0, #000, transparent 72%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iso__packet {
+    display: none;
+  }
+
+  .iso__led--live {
+    animation: none;
+  }
+}
+
+.backdrop--paused {
+  .iso__packet,
+  .iso__led--live {
+    animation-play-state: paused;
+  }
+}
+
+@media print {
+  .backdrop {
+    display: none;
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "rollouts-plugin-metric-sequential": {
+    "problem": [
+      "Argo Rollouts re-runs a canary's analysis at every interval. A fixed threshold or a z-test is built for a single look, so asking the same question every minute makes it roll back healthy releases far more often than the 5% it promises."
+    ],
+    "approach": [
+      "For each window since the previous measurement, the plugin reads bad and total event counts for the canary and the baseline from Prometheus. Bad events are treated as Poisson, so the canary's share of them is binomial in the ratio between the two error rates and that window's own traffic split; a canary weight that changes between steps does not break it.",
+      "The null is that the canary is at most 1 + margin times the baseline (10% by default). The plugin averages likelihood ratios over a grid of worse ratios into one e-value, and Ville's inequality keeps the chance that it ever reaches 1/alpha at or below alpha, however often Argo looks. When it gets there, the rollout aborts."
+    ],
+    "result": [
+      "Over 2,000 simulated rollouts per scenario (four canary steps, 40 looks, alpha 0.05), the worst false-rollback rate across 16 settings was 1.7%, against 30.6% for a z-test checked every window and 99.2% for a rule that fails at twice the baseline rate.",
+      "A 2x regression at a 1% base rate and 5,000 requests per window was caught in every rollout, after 7.2 windows on average; the two faster rules paid for their speed in healthy releases rolled back.",
+      "On kind with the real Argo Rollouts v1.10.2 controller, an update with the same 1% error rate was promoted, and a 5x regression failed at the third measurement and aborted 55 seconds after the update."
+    ],
+    "limits": [
+      "The simulated requests are independent and arrive at constant rates. Real failures come in bursts and move together, which breaks the independence the guarantee relies on.",
+      "Low traffic gives no verdict: at a 0.1% base rate and 500 requests per window, a 2x regression was caught in only 13.1% of rollouts. Small regressions are often missed: a 1.25x regression at a 1% base rate was caught in 21.5%.",
+      "A query that matches nothing reads as zero traffic, so the test can never fail."
+    ],
+    "buildsOn": [
+      "The statistics are not new. The nearest prior art is Netflix's sequential testing of counting processes for canary deployments (Lindon, Sanden and Shirikian, KDD 2022); this plugin brings the same idea to Argo Rollouts, using e-values as set out by Ramdas, Grünwald, Vovk and Shafer."
+    ],
+    "readme": {
+      "problem": "#rollouts-plugin-metric-sequential",
+      "approach": "#mechanism",
+      "result": "#results",
+      "limits": "#what-this-does-not-establish",
+      "buildsOn": "#research-lineage"
+    },
+    "sources": [
+      "README.md",
+      "reports/benchmark.md",
+      "reports/e2e/summary.md"
+    ]
+  },
+  "kql-cutover": {
+    "problem": [
+      "Azure Container Apps now lists its Log Analytics destination as a legacy option. Queries on `ContainerAppConsoleLogs_CL` and `ContainerAppSystemLogs_CL` have to move to the Azure Monitor tables, where column suffixes disappear, some types change and a few columns have no equivalent.",
+      "That touches every alert rule, workbook, saved search and runbook query on the old tables. Microsoft's guide walks through the change by hand and notes that searching the text is not enough."
+    ],
+    "approach": [
+      "The work happens in three passes. `scan` finds each legacy query in Terraform, Bicep, ARM and workbook JSON, YAML, `.kql` files, Markdown and program code, and follows saved-search aliases that read a legacy table.",
+      "`rewrite` edits the query on Kusto.Language's semantic model, not as text: it renames only references that resolve to a legacy table or column, wraps a changed type in a conversion such as `todouble(Count)`, and refuses anything it cannot move safely, with the reason.",
+      "With `--write` it changes only the edited characters, through each file's own escaping (HCL heredocs, Bicep strings, JSON inside JSON, YAML block scalars), and updates an alert's `dimension`, `metric_measure_column` and `resource_id_column` when an output column is renamed.",
+      "`prove` runs the old query on the old table and the new query on the new one, over the same synthetic rows on the local Kusto emulator, and compares the two results row by row."
+    ],
+    "result": [
+      "The benchmark took 956 distinct queries from public repositories found through GitHub code search, and judged three rewriters with the same emulator check.",
+      "kql-cutover got 1 wrong, a tie inside `arg_max` that was checked by hand; Microsoft's migration guide applied as a text replace got 163 wrong, and a naive sed got 32.",
+      "It refused 212 queries, each with its reason, instead of guessing."
+    ],
+    "limits": [
+      "Proven here means equal on synthetic rows built from each query's own literals, not a formal proof. When the data never reaches a query's logic, both sides return nothing and the query is reported as vacuous (173 of them).",
+      "Only the query engine is checked: the time window an alert or workbook injects, resource-scoped access and row limits are outside the model.",
+      "It covers the Container Apps console and system log tables only.",
+      "Other readers of a renamed output column, such as a dashboard or a script, are listed in the report and need a hand edit."
+    ],
+    "readme": {
+      "problem": "#kql-cutover",
+      "approach": "#how-a-query-is-rewritten",
+      "result": "#benchmark",
+      "limits": "#limits"
+    },
+    "sources": [
+      "README.md",
+      "content/launch-2026-12/kql-cutover/facts.md"
+    ]
+  },
+  "vpa-recommender-oom-budget": {
+    "problem": [
+      "The Vertical Pod Autoscaler sizes memory at the 90th percentile of daily peaks plus 15%, and the OOM-kill rate is whatever that margin happens to produce. Finding a margin with an acceptable rate means trial and error on your own fleet, and the answer drifts as the fleet changes."
+    ],
+    "approach": [
+      "This is an alternative recommender. A VPA opts in through `spec.recommenders`, the stock updater and admission controller apply what it writes, and every other VPA stays on the default.",
+      "Each hour it sets a container's memory to its highest hourly peak over 14 days, times one margin shared across the fleet. An hour that ended in an OOM kill counts as 1.2 times the limit, because the real peak was never seen.",
+      "The budget sets only that margin. The recommender pools every container's past surprises (how far a peak rose above its base) and picks the margin that holds the hourly chance of a larger one to the budget divided by 24: split conformal prediction with a pooled calibration set."
+    ],
+    "result": [
+      "On a replay of Google's public 2011 Borg trace, with 3,179 held-out tasks and 44,398 scored container-days, it delivered the rate it was asked for: 0.0101 OOM kills per container-day for a budget of 0.01, and 0.0030 for 0.003.",
+      "Moving from VPA's default to a budget of 0.01 per day cut OOM kills by 54% for 18% more memory, a trade chosen up front instead of discovered.",
+      "In CI, a kind cluster running the real VPA 1.8.1 resized pods holding 40 MiB from 160 MiB down to 42 MiB."
+    ],
+    "limits": [
+      "At a matched OOM rate it needs about as much memory as VPA as shipped (+2.0%) and KRR (+3.5%), so what it adds is the setting, not savings. Strict budgets cost the most: 0.001 per day needs 3.6 times the peak.",
+      "The budget holds for the fleet on average, not for each container; one that grows faster than the rest takes more than its share of OOM kills.",
+      "Conformal coverage assumes exchangeable data and memory usage drifts, so the calibration is measured, not proven. The held-out set was scored twice, so the second run is not fully out of sample."
+    ],
+    "buildsOn": [
+      "The statistics are standard: KRR's rule of a long maximum plus a buffer, with the buffer computed by split conformal prediction (Lei et al., JASA 2018). The benchmark runs VPA's own recommender code, imported as a Go module."
+    ],
+    "readme": {
+      "problem": "#vpa-recommender-oom-budget",
+      "approach": "#how-it-works",
+      "result": "#results",
+      "limits": "#limits",
+      "buildsOn": "#prior-art"
+    },
+    "sources": [
+      "README.md",
+      "reports/benchmark.md",
+      "reports/e2e-ci.md",
+      "content/launch-2026-12/vpa-recommender-oom-budget/facts.md"
+    ]
+  },
+  "sigverify-conformance": {
+    "problem": [
+      "By default, cosign v3 now writes signatures in the newer Sigstore bundle format, alongside the older layouts cosign v2 produced. The question here is narrow: do Kubernetes admission controllers admit exactly the images that `cosign verify` accepts, no more and no fewer?"
+    ],
+    "approach": [
+      "The fixture signs small images in every format cosign v2 and v3 produce, with static keys and with keyless certificates from a local test CA. It pushes them to two registries, one with the OCI 1.1 referrers API and one without.",
+      "The cases are an unsigned image, signatures by cosign v2 and by cosign v3 in both formats, a bundle signed with a second key, and two keyless signatures from the same CA and issuer for different subjects, team-a and team-b.",
+      "Kyverno and sigstore policy-controller each give a verdict on every case, through a Pod sent as a server-side dry run, so the admission webhooks run but no image is pulled.",
+      "Each expected verdict is known in advance: admit only an image signed by the trusted signer, in a format the policy accepts.",
+      "Neither controller trusted a private CA out of the box. policy-controller v0.15.1 took it only through a `TrustRoot` with `sigstoreKeys`, and Kyverno v1.20.0 loads every keyless trust root over TUF, so the fixture serves the test CA from a local TUF repository."
+    ],
+    "result": [
+      "Across 14 cases and 8 policies, 108 of 112 verdicts were correct.",
+      "Kyverno v1.20.0 admitted team-b's image when the keyless identity was pinned only through `subjectExpression`, an admission-level reproduction of kyverno#18759. policy-controller v0.15.1 refused cosign v3's default key-signed bundle, as reported in policy-controller#1958.",
+      "Every other policy denied unsigned images, images signed with the wrong key and the other team's image, on both registries."
+    ],
+    "limits": [
+      "There is no Fulcio, Rekor or CT log: signatures are made without a log upload, and every policy ignores the log and SCTs.",
+      "policy-controller ran with TUF disabled and trusted only the test key and CA, so no case depends on the public Sigstore root.",
+      "Keyless signatures were tested in the legacy format only, so the bundle path of #18759 is not covered.",
+      "Each column ran once, except the false accept, which ran twice, and each controller line was tested at a single version."
+    ],
+    "readme": {
+      "problem": "#sigverify-conformance",
+      "approach": "#run-it",
+      "result": "#measured-results-2026-12-02",
+      "limits": "#limits"
+    },
+    "sources": [
+      "README.md",
+      "reports/matrix.md",
+      "content/launch-2026-12/sigverify-conformance/facts.md"
+    ]
+  },
+  "argocd-crd-health": {
+    "problem": [
+      "Argo CD judges a custom resource only when someone has written a Lua health check for that exact kind, and it ships checks for about 290 kinds. Every other kind gets no health at all: the app reads Healthy while the resource reports `Ready=False`, and the next sync wave does not wait.",
+      "One wildcard entry in argocd-cm is no fix. It is matched before the built-in checks, so it would replace the Deployment and Pod logic too; the entries have to be per kind."
+    ],
+    "approach": [
+      "`scan` sorts the CRDs in a cluster into kinds with a built-in check, a custom check or none. `generate` writes one argocd-cm entry for each unchecked kind whose CRD declares a status, and can also read CRD manifests from a directory for GitOps repositories.",
+      "The generated Lua follows the Kubernetes API conventions in a fixed order: suspend flags, a missing status, a stale observed generation, then conditions such as `Ready` or `Stalled`, then health, phase and replica fields. When nothing matches, it returns no health, as Argo CD does today."
+    ],
+    "result": [
+      "Ground truth is Argo CD v3.6.2's own test fixtures. On a held-out set of 734 objects from 152 kinds, scored once after the check was frozen, it agreed with the hand-written checks 57.9% of the time, against 16.9% for kstatus and 0% with no check.",
+      "It surfaced 131 of 218 hidden failures and 183 of 240 hidden waits, and all 734 verdicts matched the real `argocd admin settings resource-overrides health` command in CI.",
+      "On kind with Argo CD v3.6.2, a generated check held sync wave 1 while a custom resource had no status, went Degraded on `Ready=False`, and released the wave after `Ready=True`."
+    ],
+    "limits": [
+      "It raised 27 false alarms on 217 healthy objects (12.4%), and a false Progressing holds a sync wave until someone looks.",
+      "87 failures still read as fine, because some kinds report trouble in fields no convention covers; Suspended was right for 6 of 36 objects.",
+      "The list of built-in checks comes from Argo CD v3.6.2, so kinds a newer release covers can be missed, and a CRD with no status in its schema is skipped."
+    ],
+    "buildsOn": [
+      "Argo CD's own per-kind checks, and kstatus, the generic status logic Flux and kpt use, which is also the baseline above. Flux 2.5's CEL health expressions and flanksource/is-healthy work on nearby problems."
+    ],
+    "readme": {
+      "problem": "#argocd-crd-health",
+      "approach": "#how-the-check-judges-a-resource",
+      "result": "#results",
+      "limits": "#limits",
+      "buildsOn": "#prior-art"
+    },
+    "sources": [
+      "README.md",
+      "reports/benchmark.md",
+      "reports/e2e-ci.md",
+      "content/launch-2026-12/argocd-crd-health/facts.md"
+    ]
+  }
+}

@@ -1,0 +1,257 @@
+// The terminal window stays dark in both themes (--term-* tokens).
+.term__window {
+  overflow: hidden;
+  margin-top: 22px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--term-bg);
+  box-shadow: var(--shadow);
+  color: var(--term-text);
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  line-height: 1.6;
+}
+
+.term__bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 8px 14px;
+  border-bottom: 1px solid #2b2d31;
+  background: var(--term-bar);
+}
+
+.term__dots {
+  position: absolute;
+  left: 14px;
+  display: flex;
+  gap: 7px;
+
+  span {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #ff5f57;
+  }
+
+  span:nth-child(2) {
+    background: #febc2e;
+  }
+
+  span:nth-child(3) {
+    background: #28c840;
+  }
+}
+
+.term__title {
+  color: var(--term-muted);
+  font-size: 0.76rem;
+}
+
+.term__screen {
+  min-height: 340px;
+  max-height: 540px;
+  overflow-y: auto;
+  padding: 14px 16px 16px;
+}
+
+.term__entry + .term__entry {
+  margin-top: 10px;
+}
+
+.term__out {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+
+  a {
+    color: var(--term-accent);
+  }
+}
+
+.term__prompt {
+  color: var(--term-success);
+  white-space: nowrap;
+}
+
+.term__accent {
+  color: var(--term-accent);
+}
+
+.term__muted {
+  color: var(--term-muted);
+}
+
+.term__list {
+  list-style: none;
+}
+
+.term__help {
+  display: grid;
+  gap: 2px;
+
+  div {
+    display: grid;
+    grid-template-columns: 19ch minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  dt {
+    color: var(--term-accent);
+  }
+}
+
+// Command names in the help output: click to run.
+.term__run {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--term-accent);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  dd {
+    color: var(--term-muted);
+  }
+}
+
+.term__scroll {
+  overflow-x: auto;
+}
+
+.term__table {
+  border-collapse: collapse;
+
+  th {
+    padding: 0 24px 2px 0;
+    color: var(--term-muted);
+    font-weight: 500;
+    text-align: left;
+  }
+
+  th,
+  td:not(:last-child) {
+    white-space: nowrap;
+  }
+
+  td {
+    padding: 1px 24px 1px 0;
+    vertical-align: top;
+  }
+
+  td:last-child {
+    min-width: 24ch;
+  }
+}
+
+.term__input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.term__input {
+  flex: 1;
+  min-width: 0;
+  padding: 2px 0;
+  border: 0;
+  background: transparent;
+  color: var(--term-text);
+  caret-color: var(--term-accent);
+  font: inherit;
+
+  &:focus {
+    outline: none;
+  }
+}
+
+// The whole input row shows the focus ring, so the prompt stays readable.
+.term__input-row:focus-within {
+  border-radius: 4px;
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 4px;
+}
+
+.term__quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.term__chip {
+  min-height: 32px;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+}
+
+.term code {
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--surface-2);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+}
+
+@media (max-width: 699px) {
+  .term__window {
+    font-size: 0.76rem;
+  }
+
+  .term__screen {
+    min-height: 300px;
+    padding: 12px;
+  }
+
+  .term__help div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .term__help div + div {
+    margin-top: 4px;
+  }
+
+  // 16px stops iOS from zooming into the field on focus.
+  .term__input {
+    font-size: 16px;
+  }
+
+  // Tools table: name, then the result under it; no stack column.
+  .term__table thead {
+    display: none;
+  }
+
+  .term__table tr {
+    display: block;
+    padding: 3px 0;
+  }
+
+  .term__table td {
+    display: block;
+    min-width: 0;
+    padding: 0;
+    white-space: normal;
+  }
+
+  .term__table td:nth-child(2) {
+    display: none;
+  }
+
+  .term__table td:last-child {
+    min-width: 0;
+    color: var(--term-muted);
+  }
+}

@@ -1,0 +1,16 @@
+name: rebuild
+on:
+  schedule:
+    - cron: "30 9 * * 2,6"   # 15:00 IST on Tuesdays and Saturdays, the wave-2 publish days
+  workflow_dispatch:
+permissions: {}
+jobs:
+  hook:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger the Netlify build hook
+        env:
+          HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then echo "NETLIFY_BUILD_HOOK is not set; nothing to do"; exit 0; fi
+          curl -fsS -X POST -d '{}' "$HOOK"

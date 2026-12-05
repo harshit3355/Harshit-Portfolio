@@ -4,80 +4,75 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <!-- Edit meta tags for SEO -->
+    <!-- Defaults for the home page. scripts/prerender.js replaces the title,
+         description and Open Graph / Twitter tags on every page it writes. -->
     <title>Harshit Nagila | DevOps &amp; Cloud Infrastructure Engineer</title>
-    <meta name="title" content="Harshit Nagila | DevOps &amp; Cloud Infrastructure Engineer">
-    <meta name="description" content="DevOps &amp; Cloud Infrastructure Engineer: Azure, AWS, Terraform, DevSecOps and AI platform infrastructure.">
+    <meta name="description" content="Harshit Nagila, DevOps &amp; Cloud Infrastructure Engineer: Azure and AWS platforms, Terraform, DevSecOps, and Kubernetes tools such as an Argo Rollouts plugin.">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://harshit-portfolio-3355.netlify.app/">
     <meta property="og:title" content="Harshit Nagila | DevOps &amp; Cloud Infrastructure Engineer">
-    <meta property="og:description" content="DevOps &amp; Cloud Infrastructure Engineer: Azure, AWS, Terraform, DevSecOps and AI platform infrastructure.">
-    <!-- Link to a hosted image -->
-    <!-- <meta property="og:image" content=""> -->
-    
+    <meta property="og:description" content="Harshit Nagila, DevOps &amp; Cloud Infrastructure Engineer: Azure and AWS platforms, Terraform, DevSecOps, and Kubernetes tools such as an Argo Rollouts plugin.">
+    <meta property="og:image" content="https://harshit-portfolio-3355.netlify.app/og-image.jpg">
+
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://harshit-portfolio-3355.netlify.app/">
-    <meta property="twitter:title" content="Harshit Nagila | DevOps &amp; Cloud Infrastructure Engineer">
-    <meta property="twitter:description" content="DevOps &amp; Cloud Infrastructure Engineer: Azure, AWS, Terraform, DevSecOps and AI platform infrastructure.">
-    <!-- Link to a hosted image -->
-    <!-- <meta property="twitter:image" content=""> -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Harshit Nagila | DevOps &amp; Cloud Infrastructure Engineer">
+    <meta name="twitter:description" content="Harshit Nagila, DevOps &amp; Cloud Infrastructure Engineer: Azure and AWS platforms, Terraform, DevSecOps, and Kubernetes tools such as an Argo Rollouts plugin.">
+    <meta name="twitter:image" content="https://harshit-portfolio-3355.netlify.app/og-image.jpg">
 
-    <meta name="msapplication-TileColor" content="#603cba">
-    <meta name="theme-color" content="#6c63ff" />
+    <meta name="msapplication-TileColor" content="#111113">
+    <meta name="theme-color" content="#111113" />
 
-    <!-- Customize icons -->
-    <link rel="icon" type="image/png" sizes="32x32" href="%PUBLIC_URL%/favicon-32x32.png?v8=qAJ44G5Bm7">
-    <link rel="icon" type="image/png" sizes="16x16" href="%PUBLIC_URL%/favicon-16x16.png?v8=qAJ44G5Bm7">
-    <link rel="mask-icon" href="%PUBLIC_URL%/safari-pinned-tab.svg?v8=qAJ44G5Bm7" color="#885bd5">
-    <link rel="shortcut icon" href="%PUBLIC_URL%/favicon.ico?v8=qAJ44G5Bm7">
-    <link rel="apple-touch-icon" sizes="180x180" href="%PUBLIC_URL%/apple-touch-icon.png?v8=qAJ44G5Bm7">
-	  <!--
-      manifest.json provides metadata used when your web app is installed on a
-      user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
-    -->
-    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
-    
-    <link rel=preload href="/static/media/Montserrat-Regular.ee653992.ttf" as="font" type="font/woff" crossorigin>
-    <link rel=preload href="/static/media/Agustina.21f233e1.woff" as="font" type="font/woff" crossorigin>
-    
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-135618960-2"></script>
+    <!-- Set the theme before the first paint: a saved choice wins, otherwise
+         the system preference (dark is the default). -->
     <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'UA-135618960-2');
+      try {
+        var saved = localStorage.getItem("isDark");
+        if (
+          saved === "false" ||
+          (saved === null &&
+            window.matchMedia("(prefers-color-scheme: light)").matches)
+        ) {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+      } catch (e) {}
     </script>
 
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/FortAwesome/Font-Awesome@5.15.4/css/all.min.css">
+    <!-- Fonts: Geist (text) and Geist Mono (labels, nav, terminal), served
+         from /fonts (Google's latin files). Kept here, not in SCSS: the CRA 5
+         build tries to resolve root-relative url("/fonts/...") in SCSS. -->
+    <link rel="preload" href="/fonts/geist-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+    <style>
+      @font-face {
+        font-family: "Geist";
+        src: url("/fonts/geist-latin-var.woff2") format("woff2");
+        font-weight: 100 900;
+        font-style: normal;
+        font-display: swap;
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: "Geist Mono";
+        src: url("/fonts/geist-mono-latin-var.woff2") format("woff2");
+        font-weight: 100 900;
+        font-style: normal;
+        font-display: swap;
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+    </style>
 
-
-    <!--
-      Notice the use of %PUBLIC_URL% in the tags above.
-      It will be replaced with the URL of the `public` folder during the build.
-      Only files inside the `public` folder can be referenced from the HTML.
-
-      Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
-      work correctly both with client-side routing and a non-root public URL.
-      Learn how to configure a non-root public URL by running `npm run build`.
-    -->
+    <!-- Icons -->
+    <link rel="icon" type="image/png" sizes="32x32" href="%PUBLIC_URL%/favicon-32x32.png?v9=1">
+    <link rel="icon" type="image/png" sizes="16x16" href="%PUBLIC_URL%/favicon-16x16.png?v9=1">
+    <link rel="mask-icon" href="%PUBLIC_URL%/safari-pinned-tab.svg?v9=1" color="#3e63dd">
+    <link rel="shortcut icon" href="%PUBLIC_URL%/favicon.ico?v9=1">
+    <link rel="apple-touch-icon" sizes="180x180" href="%PUBLIC_URL%/apple-touch-icon.png?v9=1">
+    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
   </head>
   <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <noscript>Harshit Nagila, DevOps &amp; Cloud Infrastructure Engineer. GitHub: github.com/harshit3355 · Email: harshitnagila3355@gmail.com</noscript>
     <div id="root"></div>
-    <!--
-      This HTML file is a template.
-      If you open it directly in the browser, you will see an empty page.
-
-      You can add webfonts, meta tags, or analytics to this file.
-      The build step will place the bundled scripts into the <body> tag.
-
-      To begin the development, run `npm start` or `yarn start`.
-      To create a production bundle, use `npm run build` or `yarn build`.
-    -->
   </body>
 </html>

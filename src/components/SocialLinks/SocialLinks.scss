@@ -1,0 +1,45 @@
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+}
+
+.social-links__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--text-muted);
+  text-decoration: none;
+
+  // A slightly larger hit area than the 32px icon on phones.
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+  }
+  transition: border-color 0.15s ease, color 0.15s ease;
+
+  &:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+}
+
+@media (max-width: 480px) {
+  .social-links {
+    gap: 4px;
+  }
+
+  .social-links__link {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+  }
+}

@@ -1,0 +1,244 @@
+.resume__intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+}
+
+// Company and school logos sit on a light tile so they read in both themes.
+.logo-tile {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--logo-tile);
+  object-fit: contain;
+}
+
+// Experience timeline: date on the left, details on the right.
+.timeline {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+}
+
+.timeline__item {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 20px;
+}
+
+.timeline__when {
+  padding-top: 10px;
+  line-height: 1.5;
+}
+
+.timeline__body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 0 0 32px 24px;
+  border-left: 1px solid var(--border-strong);
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: -6px;
+    top: 14px;
+    width: 11px;
+    height: 11px;
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+    background: var(--surface);
+  }
+}
+
+.timeline__item:last-child .timeline__body {
+  padding-bottom: 4px;
+}
+
+.timeline__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.timeline__role {
+  font-size: 1.02rem;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.timeline__company {
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.timeline__desc {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+.timeline__bullets {
+  max-width: 72ch;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-left: 18px;
+  list-style: disc;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  line-height: 1.6;
+
+  li::marker {
+    color: var(--accent);
+  }
+}
+
+.timeline__more {
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+// Skills tab
+.skill-bars {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 28px;
+  list-style: none;
+}
+
+.skill-bars__row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.skill-bars__label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.skill-bars__track {
+  display: block;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--surface-3);
+}
+
+.skill-bars__fill {
+  display: block;
+  height: 100%;
+  border-radius: 6px;
+  background: var(--accent);
+}
+
+// The first heading of the tab sits right under the tabs.
+.skills > .section-title:first-child {
+  margin-top: 8px;
+}
+
+.skills__tools .chip {
+  padding: 5px 10px;
+  font-size: 0.76rem;
+  color: var(--text);
+}
+
+// Areas of work: icon tile, then title, tag and text.
+.areas {
+  list-style: none;
+  border-top: 1px solid var(--border);
+}
+
+.areas__row {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.areas__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent);
+
+  .duo {
+    fill: var(--accent);
+    fill-opacity: 0.18;
+  }
+}
+
+.areas__title {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.areas__tag {
+  margin-left: 6px;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.areas__text {
+  max-width: 72ch;
+  margin-top: 4px;
+  color: var(--text-muted);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 899px) {
+  .skill-bars {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 699px) {
+  .timeline__item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  .timeline__when {
+    padding: 0 0 0 24px;
+    border-left: 1px solid var(--border-strong);
+  }
+
+  .timeline__body::before {
+    top: 4px;
+  }
+}

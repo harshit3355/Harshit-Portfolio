@@ -236,6 +236,13 @@ You could also host directly with Netlify by linking your own repository.
 For more information, read [hosting on Netlify](https://create-react-app.dev/docs/deployment/#netlify).
 
 
+## Keeping the site current
+
+- Article published → add it to `articles` in `src/portfolio.js` (and a `writeUp()` link if it is about a tool) → rebuild.
+- Upstream PR merged → add a row to `upstreamContributions`.
+- A number changed → update `portfolio.js`, the profile README's `scripts/build_assets.py` and the CV together.
+- Scheduled rebuilds run on Tuesdays and Saturdays through `.github/workflows/rebuild.yml`.
+
 ## Technologies Used 
 
 - [React](https://reactjs.org/)

@@ -1,0 +1,106 @@
+.oss__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  list-style: none;
+}
+
+.oss__row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+
+.oss__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  width: 100%;
+}
+
+.oss__avatar {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: var(--logo-tile);
+}
+
+// "Merged" pill: violet, the colour GitHub uses for merged pull requests.
+.oss__merged {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--hue-violet) 14%, transparent);
+  color: var(--hue-violet);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.oss__month {
+  margin-left: auto;
+}
+
+.oss__links {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+
+  .text-link {
+    font-size: inherit;
+  }
+}
+
+.oss__project {
+  font-size: 1.02rem;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.oss__change {
+  flex: 1;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.55;
+
+  code {
+    padding: 1px 5px;
+    border-radius: 5px;
+    background: var(--surface-3);
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    overflow-wrap: anywhere;
+  }
+}
+
+.oss__total {
+  margin-top: 20px;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+@media (max-width: 699px) {
+  .oss__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+// Long repo names wrap on phones; keep the arrow after the last word.
+.oss__row .text-link {
+  display: inline;
+
+  svg {
+    margin-left: 4px;
+    vertical-align: -2px;
+  }
+}

@@ -1,30 +1,460 @@
-@import "./globalColor";
+// Theme tokens from content/website-design/design-tokens.md: Radix slate
+// greys with an indigo accent, Geist + Geist Mono. Dark is the default;
+// [data-theme="light"] swaps the values and keeps the names.
+:root {
+  color-scheme: dark;
+  --bg: #111113;
+  --surface: #18191b;
+  --surface-2: #212225;
+  --surface-3: #272a2d;
+  --border: #363a3f;
+  --border-strong: #43484e;
+  --text: #edeef0;
+  --text-muted: #b0b4ba;
+  --text-subtle: #93979f;
+  --accent: #9eb1ff;
+  --accent-hover: #d6e1ff;
+  --accent-soft: #182449;
+  --on-accent: #11131f;
+  --success: #3dd68c;
+  --warning: #ffca16;
+  --danger: #ff9592;
+  --focus-ring: #5472e4;
+  --logo-tile: #ffffff;
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
 
-.App {
-  text-align: center;
-  width: 100%;
-  overflow-x: hidden;
+  // Decoration: isometric background (Backdrop), glows
+  --accent-line: rgba(158, 177, 255, 0.42);
+  --burgundy: #7a2e3b;
+  --burgundy-bright: #a3485a;
+  --topo-line: rgba(158, 177, 255, 0.16);
+  --topo-node: rgba(158, 177, 255, 0.4);
+  --glow-accent: rgba(84, 114, 228, 0.16);
+  --glow-accent-2: rgba(84, 114, 228, 0.06);
+  --glow-warm: rgba(122, 46, 59, 0.22);
+  --iso-line: rgba(158, 177, 255, 0.07);
+  --facet: var(--accent);
+  --facet-warm: var(--burgundy-bright);
+  --facet-edge: rgba(158, 177, 255, 0.45);
+  --spotlight: rgba(158, 177, 255, 0.08);
+
+  // One hue per tool (Radix Colors v3, step 11). Red, crimson, amber and
+  // grass are left out on purpose: those colours mean status.
+  --hue-orange: #ffa057;
+  --hue-teal: #0bd8b6;
+  --hue-cyan: #4ccce6;
+  --hue-sky: #75c7f0;
+  --hue-violet: #baa7ff;
+  --hue-plum: #e796f3;
+  --hue-pink: #ff8dcc;
+
+  // The terminal stays dark in both themes, so it has its own fixed colours
+  // (dark-theme values from the same scales).
+  --term-bg: #111113;
+  --term-bar: #212225;
+  --term-text: #edeef0;
+  --term-muted: #b0b4ba;
+  --term-accent: #9eb1ff;
+  --term-success: #3dd68c;
+  --term-danger: #ff9592;
+
+  --radius-lg: 18px;
+  --radius: 12px;
+  --radius-sm: 8px;
+
+  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", "Cascadia Mono",
+    Menlo, Consolas, "Liberation Mono", monospace;
 }
 
-.App-logo {
-  height: 40vmin;
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #e9ecf4;
+  --surface: #fcfcfd;
+  --surface-2: #f9f9fb;
+  --surface-3: #e8e8ec;
+  --border: #d3d6e0;
+  --border-strong: #cdced6;
+  --text: #1c2024;
+  --text-muted: #3c4046;
+  --text-subtle: #60646c;
+  --accent: #3a5bc7;
+  --accent-hover: #1f2d5c;
+  --accent-soft: #edf2fe;
+  --on-accent: #ffffff;
+  --success: #20704d;
+  --warning: #935815;
+  --danger: #ce2c31;
+  --focus-ring: #3e63dd;
+  --logo-tile: #ffffff;
+  --shadow: 0 1px 2px rgba(28, 32, 36, 0.06), 0 8px 24px rgba(58, 91, 199, 0.08);
+
+  --accent-line: rgba(58, 91, 199, 0.4);
+  --burgundy: #7a2e3b;
+  --burgundy-bright: #8f3a4b;
+  --topo-line: rgba(58, 91, 199, 0.14);
+  --topo-node: rgba(58, 91, 199, 0.32);
+  --glow-accent: rgba(62, 99, 221, 0.1);
+  --glow-accent-2: rgba(62, 99, 221, 0.04);
+  --glow-warm: rgba(122, 46, 59, 0.05);
+  --iso-line: rgba(58, 91, 199, 0.1);
+  --facet: var(--accent);
+  --facet-warm: var(--burgundy-bright);
+  --facet-edge: rgba(58, 91, 199, 0.35);
+  --spotlight: rgba(58, 91, 199, 0.06);
+
+  // Orange and teal: step 11 darkened just enough for 4.7:1 on --surface-2.
+  --hue-orange: #c24a00;
+  --hue-teal: #007f6d;
+  --hue-cyan: #107d98;
+  --hue-sky: #00749e;
+  --hue-violet: #6550b9;
+  --hue-plum: #ab4aba;
+  --hue-pink: #c2298a;
 }
 
-.App-header {
-  background-color: $appHeaderBG;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: var(--bg);
+}
+
+// Transparent so the fixed backdrop (z-index -1) shows through.
+body {
+  margin: 0;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+// A tool's emoji on a tint of its hue (set --tool-hue on the element or a
+// parent). 20px by default; --chip changes the size.
+.emoji-chip {
+  --chip: 20px;
+  display: inline-flex;
+  flex: none;
   align-items: center;
   justify-content: center;
-  font-size: calc(0.625rem + 2vmin);
-  color: $textColorDark;
+  width: var(--chip);
+  height: var(--chip);
+  border-radius: calc(var(--chip) * 0.3);
+  background: color-mix(
+    in srgb,
+    var(--tool-hue, var(--accent)) 16%,
+    transparent
+  );
+  font-size: calc(var(--chip) * 0.6);
+  line-height: 1;
 }
 
-.App-link {
-  color: $appLink;
+a {
+  color: var(--accent);
+  text-underline-offset: 3px;
 }
 
-.subTitle {
-  color: $subTitle;
+button {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+// ---- Shared pieces -------------------------------------------------------
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 100;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+  text-decoration: none;
+
+  &:focus {
+    top: 12px;
+  }
+}
+
+// Small monospace caption for labels, dates and meta keys.
+.mono-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-subtle);
+}
+
+.lead {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--text);
+  max-width: 70ch;
+}
+
+.section-title {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin: 40px 0 16px;
+  font-size: 1.2rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface-2);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.5;
+
+  &--accent {
+    border-color: transparent;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 8px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease,
+    color 0.15s ease;
+
+  &:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  svg {
+    width: 16px;
+    height: 16px;
+    flex: none;
+  }
+
+  &--primary {
+    border-color: transparent;
+    background: var(--accent);
+    color: var(--on-accent);
+
+    &:hover {
+      border-color: transparent;
+      color: var(--on-accent);
+      filter: brightness(1.08);
+    }
+  }
+}
+
+// Monospace link with an arrow, used in card footers.
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--accent);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  svg {
+    width: 14px;
+    height: 14px;
+    flex: none;
+  }
+}
+
+// Page switch: fade plus a 4px rise.
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+// Phones: small mono text stays readable.
+@media (max-width: 699px) {
+  .chip,
+  .mono-label {
+    font-size: 0.75rem;
+  }
+}
+
+// Spotlight under the pointer (Main.js sets --mx and --my; pointer devices
+// only).
+[data-spotlight] {
+  position: relative;
+  isolation: isolate;
+}
+
+[data-spotlight]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(
+    280px circle at var(--mx, 50%) var(--my, 0),
+    var(--spotlight),
+    transparent 70%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease-out;
+}
+
+[data-spotlight]:hover::before {
+  opacity: 1;
+}
+
+// Page change: the panel cross-fades (useRoute.js); the rest of the page
+// stays put. The theme switch grows the new theme as a circle (Main.js).
+.panel {
+  view-transition-name: page;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+
+::view-transition-old(page) {
+  animation: 120ms ease-in both vt-out;
+}
+
+::view-transition-new(page) {
+  animation: 200ms ease-out both vt-in;
+}
+
+@keyframes vt-out {
+  to {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes vt-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+html.theme-switch::view-transition-old(page),
+html.theme-switch::view-transition-new(page) {
+  animation: none;
+}
+
+html.theme-switch::view-transition-new(root) {
+  animation: 380ms ease-out theme-wipe;
+}
+
+@keyframes theme-wipe {
+  from {
+    clip-path: circle(0 at var(--tx, 100%) var(--ty, 0));
+  }
+  to {
+    clip-path: circle(150% at var(--tx, 100%) var(--ty, 0));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

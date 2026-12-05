@@ -1,0 +1,292 @@
+.project-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  transition: border-color 0.15s ease;
+
+  &:hover {
+    border-color: var(--accent-line);
+  }
+}
+
+// Tool cards: a 3px strip of the tool's hue along the top edge. Drawn as a
+// layer above the image (an inset shadow would sit under the navy frame);
+// ::before is the spotlight.
+.project-card--tool::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  height: 3px;
+  background: var(--tool-hue);
+  pointer-events: none;
+}
+
+// The comparison table that replaces the image on grid tool cards.
+.project-card__figure {
+  padding: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+// The infographics are navy; frame them on the same colour.
+.project-card__media {
+  display: flex;
+  justify-content: center;
+  border-bottom: 1px solid var(--border);
+  background: #0a0d16;
+
+  img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+}
+
+.project-card__zoom {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.project-card__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1;
+  gap: 10px;
+  min-width: 0;
+  padding: 16px 16px 18px;
+}
+
+.project-card__badge {
+  padding: 3px 8px;
+  border: 1px solid var(--accent-line);
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.project-card__name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+
+  a {
+    color: var(--text);
+    text-decoration: underline;
+    text-decoration-color: var(--accent-line);
+
+    &:hover {
+      color: var(--accent);
+    }
+  }
+}
+
+.project-card__chip {
+  --chip: 28px;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.project-card__tagline {
+  margin-top: -4px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.project-card__headline {
+  color: var(--text);
+  font-size: 0.92rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.project-card__text {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  line-height: 1.6;
+
+  &--clamp {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+}
+
+.project-card__limits {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
+
+.project-card__limits-label {
+  color: var(--text-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.project-card__more {
+  margin-top: -4px;
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.project-card__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  margin-top: auto;
+  padding-top: 4px;
+  list-style: none;
+}
+
+// Ghost button in the links row: opens the figure dialog, or (a link) the
+// anatomy drawer.
+.project-card__view {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--accent-line);
+    color: var(--accent);
+  }
+
+  svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+@media (min-width: 700px) {
+  .project-card__view-item--phone {
+    display: none;
+  }
+}
+
+// Feature: the flagship tool, image near 1:1 so it can be read.
+.project-card--feature {
+  // Centred on the navy frame when the card is wider than the image.
+  .project-card__media img {
+    display: block;
+    max-width: 800px;
+    margin-inline: auto;
+  }
+
+  .project-card__body {
+    padding: 20px 22px 22px;
+  }
+
+  .project-card__name {
+    font-size: 1.05rem;
+  }
+
+  .project-card__text {
+    max-width: 75ch;
+    font-size: 0.92rem;
+  }
+}
+
+// Full-size figure, as wide as the image and no wider (no empty bands).
+.figure-dialog {
+  width: fit-content;
+  max-width: min(1200px, 94vw);
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: #0a0d16;
+  color: var(--term-text);
+
+  &::backdrop {
+    background: rgba(0, 0, 0, 0.72);
+  }
+
+  img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    max-height: 86vh;
+  }
+}
+
+// Close sits in a footer bar under the image, never over it.
+.figure-dialog form {
+  display: flex;
+  justify-content: flex-end;
+  padding: 8px 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.figure-dialog__close {
+  background: rgba(17, 17, 19, 0.8);
+  color: #f4f4f5;
+}
+
+// Phones: grid cards drop the image; "View figure" opens it. Grid tool
+// cards also drop the stack chips.
+@media (max-width: 699px) {
+  .project-card--compact.project-card--tool .project-card__stack {
+    display: none;
+  }
+
+  .project-card--compact .project-card__media {
+    display: none;
+  }
+
+  .project-card__body,
+  .project-card--feature .project-card__body {
+    padding: 14px 14px 16px;
+  }
+}
+
+@media (pointer: coarse) {
+  .project-card__more {
+    min-height: 32px;
+  }
+}
