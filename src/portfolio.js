@@ -461,7 +461,10 @@ const bigProjects = {
         {
           name: "Release v0.1.0",
           url: "https://github.com/harshit3355/vpa-recommender-oom-budget/releases/tag/v0.1.0"
-        }
+        },
+        writeUp(
+          "https://medium.com/@harshitnagila555/ask-for-0-01-oom-kills-a-day-get-0-0101-a-vpa-recommender-b00cf9451067"
+        )
       ]
     },
     {
@@ -642,7 +645,12 @@ const bigProjects = {
         "kubectl-hpa-tune infographic: against the Kubernetes default, tuned per service -30.7% scale events, common practice -25.2%",
       projectDesc:
         "Go · kubectl plugin · HPA controller simulator · Prometheus. Recommends an HPA spec.behavior for one workload by replaying its own CPU history through a simulator of the HPA controller. On 722 held-out services from Alibaba's 2022 trace, scale events per hour fell 30.7% against the Kubernetes default; a fixed common-practice setting did about as well (25.2%, with less under-provisioning). On a real HPA in kind: 12 scale events with the default, 3 tuned.",
-      footerLink: source("kubectl-hpa-tune")
+      footerLink: [
+        ...source("kubectl-hpa-tune"),
+        writeUp(
+          "https://medium.com/@harshitnagila555/31-fewer-hpa-scale-events-and-a-fixed-setting-did-about-as-well-7de96bcb80cf"
+        )
+      ]
     },
     {
       projectName: "budgetproof",
@@ -694,7 +702,12 @@ const bigProjects = {
         "azure-whatif-filter infographic: a what-if diff with noise lines dropped and a real SKU change kept; 0 of 23 real changes hidden",
       projectDesc:
         "Go · Azure Resource Manager what-if · Bicep · GitHub Actions. Removes noise from az deployment what-if output only where a rule backed by a cited issue allows it, keeps every line no rule matches, and exits 2 when real changes remain. On public what-if recordings and documentation examples it hid 0 of 23 real property changes and removed 2 of 7 noise lines. An earlier rule set hid 1 real change on held-out issues and was narrowed since.",
-      footerLink: source("azure-whatif-filter")
+      footerLink: [
+        ...source("azure-whatif-filter"),
+        writeUp(
+          "https://medium.com/@harshitnagila555/5-5-recall-1-real-change-hidden-filtering-azure-what-if-noise-d10904c1a71d"
+        )
+      ]
     },
     {
       projectName: "Policy Synapse",
@@ -995,6 +1008,24 @@ const blogSection = {
 // Scheduled: content/SCHEDULE_WAVE2.md (re-check each title once it is live).
 // repo: a DevOps tool's repo links its tool page; any other repo links GitHub.
 const articles = [
+  {
+    title: "5.5% Recall, 1 Real Change Hidden: Filtering Azure What-If Noise",
+    url: "https://medium.com/@harshitnagila555/5-5-recall-1-real-change-hidden-filtering-azure-what-if-noise-d10904c1a71d",
+    date: "2026-12-11",
+    repo: "azure-whatif-filter"
+  },
+  {
+    title: "Ask for 0.01 OOM Kills a Day, Get 0.0101: A VPA Recommender",
+    url: "https://medium.com/@harshitnagila555/ask-for-0-01-oom-kills-a-day-get-0-0101-a-vpa-recommender-b00cf9451067",
+    date: "2026-12-11",
+    repo: "vpa-recommender-oom-budget"
+  },
+  {
+    title: "31% Fewer HPA Scale Events, and a Fixed Setting Did About as Well",
+    url: "https://medium.com/@harshitnagila555/31-fewer-hpa-scale-events-and-a-fixed-setting-did-about-as-well-7de96bcb80cf",
+    date: "2026-12-11",
+    repo: "kubectl-hpa-tune"
+  },
   {
     title: "8% Fewer Replica-Hours: Scaling Queue Workers to a Wait Target",
     url: "https://medium.com/@harshitnagila555/8-fewer-replica-hours-scaling-queue-workers-to-a-wait-target-d460f2bc885e",
