@@ -1,5 +1,10 @@
 import React from "react";
-import {blogSection, articles, bigProjects} from "../../portfolio";
+import {
+  blogSection,
+  articles,
+  bigProjects,
+  socialMediaLinks
+} from "../../portfolio";
 import {repoSlug, hueStyle} from "../../utils/projects";
 import "./Blog.scss";
 
@@ -51,6 +56,25 @@ export default function Blog() {
   return (
     <div className="blog">
       <p className="lead">{blogSection.subtitle}</p>
+      <p className="lead">
+        Also on{" "}
+        <a
+          href={socialMediaLinks.devto}
+          target="_blank"
+          rel="me noopener noreferrer"
+        >
+          dev.to
+        </a>{" "}
+        and{" "}
+        <a
+          href={socialMediaLinks.hashnode}
+          target="_blank"
+          rel="me noopener noreferrer"
+        >
+          Hashnode
+        </a>
+        .
+      </p>
       <ul className="posts">
         {POSTS.map(post => (
           <li className="post" key={post.url}>

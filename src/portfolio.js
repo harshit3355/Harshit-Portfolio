@@ -32,6 +32,9 @@ const socialMediaLinks = {
   linkedin: "https://www.linkedin.com/in/harshit555/",
   gmail: "harshitnagila3355@gmail.com",
   medium: "https://medium.com/@harshitnagila555",
+  // Cross-posts of the Medium articles: linked on the Writing page
+  devto: "https://dev.to/harshit3355",
+  hashnode: "https://harshitnagila.hashnode.dev",
   // Coding practice: a separate block on the Contact page, not in the header
   leetcode: "https://leetcode.com/u/Harshit_5555/",
   hackerrank: "https://www.hackerrank.com/profile/Harshit555",
@@ -1272,6 +1275,16 @@ const upstreamContributions = {
       number: 423,
       merged: "Dec 2026",
       change: "Expands `~` in the `--template-file` path."
+    },
+    {
+      group: "Kubernetes",
+      tags: ["Kubernetes"],
+      project: "Reloader",
+      repo: "stakater/Reloader",
+      number: 1288,
+      merged: "Dec 2026",
+      change:
+        "Adds a Webex alert sink (`ALERT_SINK=webex`), so reload alerts reach Webex without a translating proxy."
     },
     {
       group: "Kubernetes",

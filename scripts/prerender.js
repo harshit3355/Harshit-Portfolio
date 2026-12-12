@@ -120,6 +120,8 @@ const PROFILE_KEYS = [
   "github",
   "linkedin",
   "medium",
+  "devto",
+  "hashnode",
   "stackoverflow",
   "leetcode",
   "hackerrank",
