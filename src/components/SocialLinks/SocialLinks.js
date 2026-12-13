@@ -1,8 +1,10 @@
 import React from "react";
 import {
   IconCodeChef,
+  IconDevTo,
   IconGitHub,
   IconHackerRank,
+  IconHashnode,
   IconLeetCode,
   IconLinkedIn,
   IconMail,
@@ -18,6 +20,8 @@ const NETWORKS = [
   {key: "github", label: "GitHub", Icon: IconGitHub},
   {key: "linkedin", label: "LinkedIn", Icon: IconLinkedIn},
   {key: "medium", label: "Medium", Icon: IconMedium},
+  {key: "devto", label: "DEV", Icon: IconDevTo},
+  {key: "hashnode", label: "Hashnode", Icon: IconHashnode},
   {key: "leetcode", label: "LeetCode", Icon: IconLeetCode, group: "practice"},
   {
     key: "hackerrank",
