@@ -65,10 +65,12 @@ export const hueStyle = project =>
     ? {"--tool-hue": `var(--hue-${project.hue})`}
     : undefined;
 
-// The 64px avatar saved for an upstream project: "argoproj/argo-cd" ->
-// src/assets/oss/argoproj.png.
+// The avatar saved for an upstream project: "argoproj/argo-cd" ->
+// src/assets/oss/argoproj.webp. 56px on white (2x the 28px Open source
+// avatar), at most 1.4 KB each. WebP is served as a file, not inlined
+// into the main bundle.
 export const avatarFor = repo =>
-  require(`../assets/oss/${repo.split("/")[0]}.png`);
+  require(`../assets/oss/${repo.split("/")[0]}.webp`);
 
 // "`argocd login` rejects ..." -> <code>argocd login</code> rejects ...
 export const withCode = text =>
