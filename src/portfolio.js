@@ -1290,6 +1290,26 @@ const upstreamContributions = {
     {
       group: "Kubernetes",
       tags: ["Kubernetes"],
+      project: "helm-diff",
+      repo: "databus23/helm-diff",
+      number: 1122,
+      merged: "Dec 2026",
+      change:
+        "`helm diff upgrade` warns when a change touches an immutable field, such as a Deployment’s `spec.selector`, instead of the upgrade failing later with “field is immutable”."
+    },
+    {
+      group: "Kubernetes",
+      tags: ["Kubernetes"],
+      project: "Kubeshark",
+      repo: "kubeshark/kubeshark",
+      number: 1983,
+      merged: "Dec 2026",
+      change:
+        "Syncing scripts updates an existing script in place instead of sometimes adding a duplicate, which depended on Go’s random map order."
+    },
+    {
+      group: "Kubernetes",
+      tags: ["Kubernetes"],
       project: "stern",
       repo: "stern/stern",
       number: 423,

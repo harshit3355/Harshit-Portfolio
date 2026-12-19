@@ -23,6 +23,10 @@ const ORGS = [
     ])
   )
 ];
+// Logos per row: rows as even as possible, at most `max` to a row (12 fit
+// the narrowest wide slot, 7 fit a 320px phone).
+const perRow = max => Math.ceil(ORGS.length / Math.ceil(ORGS.length / max));
+const AVATAR_COLS = {"--cols": perRow(12), "--cols-sm": perRow(7)};
 
 // Hexagon outline for the certification tile (20px).
 const HEX = "10,1.5 17.4,5.75 17.4,14.25 10,18.5 2.6,14.25 2.6,5.75";
@@ -55,7 +59,7 @@ function TileVisual({id, value}) {
   }
   if (id === "up") {
     return (
-      <span className="tile__avatars">
+      <span className="tile__avatars" style={AVATAR_COLS}>
         {ORGS.map(([org, repo], i) => (
           <img
             key={org}

@@ -138,11 +138,12 @@
   font-size: 0.75rem;
 }
 
-// One logo per org at a fixed 24px, never squeezed: 12 to a row (6 on
-// phones), a 13th starts a new row.
+// One logo per org at a fixed 24px, never squeezed, in rows as even as
+// possible: --cols (at most 12) and --cols-sm (at most 7, phones) are set
+// from the logo count in About.js.
 .tile__avatars {
   display: grid;
-  grid-template-columns: repeat(12, 24px);
+  grid-template-columns: repeat(var(--cols, 12), 24px);
   gap: 6px;
 
   img {
@@ -290,6 +291,6 @@
   }
 
   .tile__avatars {
-    grid-template-columns: repeat(6, 24px);
+    grid-template-columns: repeat(var(--cols-sm, 6), 24px);
   }
 }
