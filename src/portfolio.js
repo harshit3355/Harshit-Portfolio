@@ -1412,21 +1412,23 @@ const trackRecord = {
       href: "/projects/"
     },
     {
-      id: "up",
-      // Names, not a count: the Open source page lists them.
-      value: upstreamLeads.join(" · "),
-      text: true,
-      label: `and ${
-        prs.length - upstreamLeads.length
-      } more projects with my fixes merged upstream`,
-      href: "/open-source/"
-    },
-    {
       id: "cert",
       value: String(certificationCount),
       label:
         "certifications, including AWS CloudOps Engineer – Associate and Terraform Associate",
       href: "/resume/certifications/"
+    },
+    // Last: its logo row needs the wide bottom slot (About.scss .track).
+    {
+      id: "up",
+      // Names, not a count: the Open source page lists them.
+      value: upstreamLeads.join(" · "),
+      text: true,
+      // Projects, not PRs: Argo CD has two merged PRs.
+      label: `and ${
+        new Set(prs.map(pr => pr.project)).size - upstreamLeads.length
+      } more projects with my fixes merged upstream`,
+      href: "/open-source/"
     }
   ]
 };

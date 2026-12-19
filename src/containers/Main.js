@@ -426,6 +426,7 @@ export default function Main() {
             repo={anatomy}
             onSelect={selectAnatomy}
             onClose={closeAnatomy}
+            paused={motionPaused}
           />
         </Suspense>
       ) : null}

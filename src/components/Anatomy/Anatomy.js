@@ -119,7 +119,7 @@ function Shape({shape, w, h}) {
   );
 }
 
-function Node({node, x, y, index, state, onHot, onPick}) {
+function Node({node, x, y, index, rank, state, onHot, onPick}) {
   const [w, h] = node.size;
   const t = node.t || 1;
   const glyph = node.glyph ? GLYPHS[node.glyph] : null;
@@ -132,6 +132,7 @@ function Node({node, x, y, index, state, onHot, onPick}) {
         node.out ? " is-out" : ""
       }${state}`}
       transform={`translate(${x - w / 2} ${y - h / 2})`}
+      style={{"--r": rank}}
       tabIndex="0"
       role="button"
       aria-label={fullLabel(node)}
@@ -147,34 +148,65 @@ function Node({node, x, y, index, state, onHot, onPick}) {
         }
       }}
     >
-      <Shape shape={node.shape} w={w} h={h} />
-      {glyph ? (
-        <path
-          d={glyph.path}
-          fill={glyph.hex}
-          transform={`translate(14 ${h / 2 + dy - 8}) scale(0.667)`}
-        />
-      ) : null}
-      <text className="arch-node__text" textAnchor="middle">
-        {node.lines.map((line, i) => {
-          lineY += i < t ? 17 : 14;
-          return (
-            <tspan
-              key={i}
-              className={i < t ? "arch-node__title" : "arch-node__sub"}
-              x={centre}
-              y={lineY - 4}
-            >
-              {line}
-            </tspan>
-          );
-        })}
-      </text>
+      {/* The intro moves this inner group: the outer one's transform
+          attribute places the part. */}
+      <g className="arch-node__in">
+        <Shape shape={node.shape} w={w} h={h} />
+        {glyph ? (
+          <path
+            d={glyph.path}
+            fill={glyph.hex}
+            transform={`translate(14 ${h / 2 + dy - 8}) scale(0.667)`}
+          />
+        ) : null}
+        <text className="arch-node__text" textAnchor="middle">
+          {node.lines.map((line, i) => {
+            lineY += i < t ? 17 : 14;
+            return (
+              <tspan
+                key={i}
+                className={i < t ? "arch-node__title" : "arch-node__sub"}
+                x={centre}
+                y={lineY - 4}
+              >
+                {line}
+              </tspan>
+            );
+          })}
+        </text>
+      </g>
     </g>
   );
 }
 
-function Diagram({project, layout, nodes, edges, hot, picked, onHot, onPick}) {
+// The intro (Anatomy.scss) plays once per mount, which is every project or
+// direction change; any hover, focus or press ends it on the final frame.
+// A part's rank is its step along the flow: the index of its centre among
+// the distinct centres on the flow axis.
+function Diagram({
+  project,
+  layout,
+  tb,
+  nodes,
+  edges,
+  hot,
+  picked,
+  paused,
+  onHot,
+  onPick
+}) {
+  const [intro, setIntro] = useState(!paused);
+  const axis = nodes.map((_, i) => Math.round(layout.n[2 * i + (tb ? 1 : 0)]));
+  const steps = [...new Set(axis)].sort((a, b) => a - b);
+  const rank = axis.map(v => steps.indexOf(v));
+  const hotNow = i => {
+    if (i !== null) setIntro(false);
+    onHot(i);
+  };
+  const pickNow = i => {
+    setIntro(false);
+    onPick(i);
+  };
   const lit = new Set();
   if (hot !== null) {
     lit.add(hot);
@@ -186,7 +218,7 @@ function Diagram({project, layout, nodes, edges, hot, picked, onHot, onPick}) {
   const state = on => (hot === null ? "" : on ? " is-lit" : " is-dim");
   return (
     <svg
-      className="arch"
+      className={`arch${tb ? " arch--tb" : ""}${intro ? " is-intro" : ""}`}
       viewBox={`0 0 ${layout.w} ${layout.h}`}
       role="group"
       aria-label={`${project.name}: architecture, ${nodes.length} parts`}
@@ -230,9 +262,20 @@ function Diagram({project, layout, nodes, edges, hot, picked, onHot, onPick}) {
               className={`arch-edge${
                 edge.style ? ` arch-edge--${edge.style}` : ""
               }${state(on)}`}
+              style={{
+                "--r": rank[edge.f],
+                "--s": Math.max(1, rank[edge.t] - rank[edge.f])
+              }}
             >
-              <path className="arch-edge__line" d={d} />
+              {/* pathLength lets the intro draw a solid line; a dotted
+                  one keeps its dash pattern and fades in instead. */}
+              <path
+                className="arch-edge__line"
+                d={d}
+                pathLength={edge.style === "dot" ? undefined : 1}
+              />
               <path className="arch-edge__flow" d={d} />
+              <path className="arch-edge__pulse" d={d} pathLength="1" />
               <polygon className="arch-edge__head" points={head} />
               {label.length ? (
                 <g className="arch-edge__label">
@@ -267,9 +310,10 @@ function Diagram({project, layout, nodes, edges, hot, picked, onHot, onPick}) {
           x={layout.n[2 * i]}
           y={layout.n[2 * i + 1]}
           index={i}
+          rank={rank[i]}
           state={`${state(lit.has(i))}${picked === i ? " is-picked" : ""}`}
-          onHot={onHot}
-          onPick={onPick}
+          onHot={hotNow}
+          onPick={pickNow}
         />
       ))}
     </svg>
@@ -370,7 +414,7 @@ function Picker({repo, onSelect}) {
   );
 }
 
-export default function Anatomy({repo, onSelect, onClose}) {
+export default function Anatomy({repo, onSelect, onClose, paused = false}) {
   const dialogRef = useRef(null);
   const stageRef = useRef(null);
   const anchor = useRef(null);
@@ -507,7 +551,9 @@ export default function Anatomy({repo, onSelect, onClose}) {
   return (
     <dialog
       ref={dialogRef}
-      className={open ? "anatomy anatomy--open" : "anatomy"}
+      className={`anatomy${open ? " anatomy--open" : ""}${
+        paused ? " anatomy--still" : ""
+      }`}
       aria-labelledby="anatomy-title"
       style={{"--hue": `var(--hue-${project.hue})`}}
       onClick={event => {
@@ -608,10 +654,12 @@ export default function Anatomy({repo, onSelect, onClose}) {
             key={`${repo}-${useTb}`}
             project={project}
             layout={layout}
+            tb={useTb}
             nodes={nodes}
             edges={edges}
             hot={hot}
             picked={picked}
+            paused={paused}
             onHot={setHot}
             onPick={pick}
           />

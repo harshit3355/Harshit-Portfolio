@@ -14,6 +14,15 @@ const TOOLS = bigProjects.projects.filter(p => p.kind === "tool");
 // The first three tools (the two releases lead the list in portfolio.js).
 const FEATURED = TOOLS.slice(0, 3);
 const toolNamed = name => TOOLS.find(p => repoSlug(p) === name);
+// One logo per org, in list order: Argo CD has two merged PRs.
+const ORGS = [
+  ...new Map(
+    upstreamContributions.pullRequests.map(pr => [
+      pr.repo.split("/")[0],
+      pr.repo
+    ])
+  )
+];
 
 // Hexagon outline for the certification tile (20px).
 const HEX = "10,1.5 17.4,5.75 17.4,14.25 10,18.5 2.6,14.25 2.6,5.75";
@@ -47,13 +56,14 @@ function TileVisual({id, value}) {
   if (id === "up") {
     return (
       <span className="tile__avatars">
-        {upstreamContributions.pullRequests.map(pr => (
+        {ORGS.map(([org, repo], i) => (
           <img
-            key={pr.repo}
-            src={avatarFor(pr.repo)}
+            key={org}
+            src={avatarFor(repo)}
             alt=""
-            width="22"
-            height="22"
+            width="24"
+            height="24"
+            style={{"--i": i}}
           />
         ))}
       </span>

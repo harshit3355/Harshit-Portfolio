@@ -18,12 +18,13 @@
   margin: 14px 0 28px;
 }
 
-// TRACK RECORD: a bento of four linked tiles.
+// TRACK RECORD: a bento of four linked tiles. The upstream tile takes the
+// wide slot: its row of 12 logos needs 354px.
 .track {
   display: grid;
   gap: 12px;
   grid-template-columns: 1.3fr 1fr 1fr;
-  grid-template-areas: "apps rel up" "apps cert cert";
+  grid-template-areas: "apps rel cert" "apps up up";
   list-style: none;
 
   > li {
@@ -104,8 +105,8 @@
     margin-top: auto;
   }
 
-  // From 900px the tile spans two rows: 6 larger columns fill it.
-  @media (min-width: 900px) {
+  // From 1100px the tile spans two rows: 6 larger columns fill it.
+  @media (min-width: 1100px) {
     .tile__squares {
       grid-template-columns: repeat(6, minmax(0, 30px));
       gap: 8px;
@@ -137,22 +138,37 @@
   font-size: 0.75rem;
 }
 
+// One logo per org at a fixed 24px, never squeezed: 12 to a row (6 on
+// phones), a 13th starts a new row.
 .tile__avatars {
-  display: flex;
-  padding-left: 4px;
+  display: grid;
+  grid-template-columns: repeat(12, 24px);
+  gap: 6px;
 
   img {
-    width: 22px;
-    height: 22px;
-    margin-left: -4px;
-    background: #fff;
-    border-radius: 5px;
-    box-shadow: 0 0 0 2px var(--surface-2);
+    width: 24px;
+    height: 24px;
+    background: var(--logo-tile);
+    border-radius: 6px;
+    box-shadow: 0 0 0 1px var(--border);
+  }
+}
+
+// Hover or focus lifts the logos in a short wave, left to right.
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .tile__avatars img {
+    transition: translate 200ms cubic-bezier(0.2, 0.8, 0.2, 1)
+      calc(var(--i) * 25ms);
+  }
+
+  .tile--up:is(:hover, :focus-visible) .tile__avatars img {
+    translate: 0 -3px;
   }
 }
 
 .tile__hexes {
   display: flex;
+  flex-wrap: wrap;
   gap: 4px;
 
   polygon {
@@ -253,10 +269,11 @@
   }
 }
 
-@media (max-width: 899px) {
+// Below 1100px the third column would leave the logo row too little width.
+@media (max-width: 1099px) {
   .track {
     grid-template-columns: 1fr 1fr;
-    grid-template-areas: "apps apps" "rel up" "cert cert";
+    grid-template-areas: "apps apps" "rel cert" "up up";
   }
 }
 
@@ -269,6 +286,10 @@
 @media (max-width: 479px) {
   .track {
     grid-template-columns: 1fr;
-    grid-template-areas: "apps" "rel" "up" "cert";
+    grid-template-areas: "apps" "rel" "cert" "up";
+  }
+
+  .tile__avatars {
+    grid-template-columns: repeat(6, 24px);
   }
 }
