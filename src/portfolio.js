@@ -251,8 +251,13 @@ const workExperiences = {
         "AWS Bedrock",
         "ECS Fargate",
         "Grafana",
-        "Entra ID"
+        "Entra ID",
+        "CodeQL",
+        "OWASP ZAP",
+        "PostgreSQL",
+        "Logic Apps"
       ],
+      // Facts only: no internal names, customer details or unmeasured gains.
       descBullets: [
         "Led the end-to-end build-out and go-live of ciATHENA, an agentic AI analytics application for life-sciences clients, as the sole DevOps engineer during the initial phases.",
         "Fronted ciATHENA with Azure Front Door and Azure WAF, routing web and WebSocket traffic straight to the app for 10,000+ requests per day from 250+ distinct users (Front Door metrics); exposed backend APIs via Azure API Management and piloted Azure Application Gateway in a proof of concept.",
@@ -261,8 +266,13 @@ const workExperiences = {
         "Deployed 20+ side applications built in Node.js, Python and React to production on Azure App Service, alongside Logic Apps and Container Apps jobs, provisioning their infrastructure and CI/CD through GitHub Actions.",
         "Designed a 3-stage release flow in GitHub Actions and Azure DevOps, with automatic deployment to development and approval gates before QA and production, and hardened its supply chain with GitHub OIDC instead of static keys, BuildKit secrets and SHA-pinned actions.",
         "Standardized builds and security checks for every application shipped so far, ciATHENA included: Docker multi-stage builds and Docker Compose, with Trivy, SonarQube, Gitleaks, Bandit, Flake8 and Safety in the pipelines.",
+        "Tightened repository governance on GitHub: branch protection with required reviews and no direct pushes to deployment branches, plus CodeQL code scanning through GitHub Advanced Security; ran OWASP ZAP DAST scans against the web apps and triaged the findings with the developers, separating real issues from false positives.",
         "MLOps enablement: integrated the agent services with managed LLM APIs (Azure OpenAI, AWS Bedrock) and deployed them on Azure Container Apps and ECS Fargate with autoscaling rules and per-stage API credentials in Azure Key Vault.",
         "Monitored production and resolved incidents with Azure Managed Grafana, Azure Log Analytics, AWS CloudWatch and CloudTrail, backed by automatic revision-based rollback in Azure Container Apps that keeps the last healthy revision serving traffic when a release fails.",
+        "Ran the database backup-and-restore test for business continuity: restored a backup into a recovery environment, re-pointed the app's secrets in Azure Key Vault, restarted the container apps and verified the application end to end; it passed, and the evidence went on record for audit.",
+        "Investigated a long-running PostgreSQL job that blocked a data pipeline: diagnosed missing planner statistics and lock waits as the likely cause, and wrote the root-cause analysis with recommendations on statistics, query safeguards and database monitoring.",
+        "Cut idle spend and kept VMs patched: scheduled weekend shutdown and start-up of the development VMs with Azure Logic Apps, right-sized a PostgreSQL server and an App Service plan, and audited VM patch compliance with Azure Update Manager and Resource Graph, separating real pending patches from stale records of a deleted VM.",
+        "Set up a dedicated Azure environment for a client deployment (app configuration, secrets, database) and migrated its Blob Storage between private containers, verified by object count, size and checksum.",
         "Enabled Microsoft Entra ID SSO for both ciATHENA and GitHub Enterprise (SAML); compiled ISO 27001 evidence and contributed to SOC 2 preparation."
       ]
     },
