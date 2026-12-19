@@ -159,7 +159,7 @@ const educationInfo = {
       logo: require("./assets/images/manipal-university-jaipur-logo.png"),
       subHeader: "Master of Computer Applications (part-time)",
       duration: "Jul 2024 – Jul 2026",
-      desc: "CGPA 9.01"
+      desc: "CGPA 8.84"
     },
     {
       schoolName: "Chandigarh University",
