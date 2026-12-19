@@ -1270,6 +1270,16 @@ const upstreamContributions = {
     {
       group: "Kubernetes",
       tags: ["Kubernetes"],
+      project: "Argo CD",
+      repo: "argoproj/argo-cd",
+      number: 29993,
+      merged: "Dec 2026",
+      change:
+        "The client-side to server-side apply migration accepts a comma-separated list of field managers instead of one."
+    },
+    {
+      group: "Kubernetes",
+      tags: ["Kubernetes"],
       project: "stern",
       repo: "stern/stern",
       number: 423,
@@ -1313,6 +1323,15 @@ const upstreamContributions = {
       merged: "Dec 2026",
       change:
         "`tflint --recursive` no longer inspects nothing and exits 0 when the `--chdir` base directory starts with a dot."
+    },
+    {
+      group: "Terraform and IaC",
+      project: "Terratest",
+      repo: "gruntwork-io/terratest",
+      number: 2011,
+      merged: "Dec 2026",
+      change:
+        "The folder-copy and Terraform file search helpers no longer return nothing when the folder sits under a hidden directory, such as `~/.cache/project`."
     },
     {
       group: "Terraform and IaC",
