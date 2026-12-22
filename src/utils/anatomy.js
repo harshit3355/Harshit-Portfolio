@@ -7,6 +7,7 @@ export const ANATOMY = [
   "vpa-recommender-oom-budget",
   "sigverify-conformance",
   "kql-cutover",
+  "privatelink-dns-lint",
   "argocd-crd-health",
   "keda-scaler-wait-slo",
   "kubectl-hpa-tune",

@@ -521,6 +521,39 @@ const bigProjects = {
       ]
     },
     {
+      projectName: "privatelink-dns-lint",
+      kind: "tool",
+      hue: "teal",
+      emoji: "🔌",
+      score: {
+        value: 151,
+        of: 623,
+        label: "Fully checked public endpoints broken as written"
+      },
+      tagline:
+        "Checks that Azure private endpoints in Terraform and Bicep resolve privately, and proves it with CoreDNS.",
+      license: "All rights reserved",
+      limits:
+        "A static check of public Terraform and Bicep read from source, proved in CoreDNS on 127.0.0.1, not on live Azure; 3,343 of 4,205 endpoints come back can't tell, mostly modules whose inputs are set elsewhere.",
+      seoTitle: "Lint Azure Private Endpoint DNS | Harshit Nagila",
+      seoDescription:
+        "Checks that Azure private endpoints in Terraform and Bicep resolve privately before deploy, proved in CoreDNS. 151 of 623 public endpoints were broken.",
+      headline:
+        "151 of 623 public endpoints broken as written; all 754 names private with the fix",
+      tags: ["Azure", "IaC"],
+      image: require("./assets/images/tool-privatelink-dns-lint.webp"),
+      imageAlt:
+        "privatelink-dns-lint infographic: 151 of 623 fully checked public private endpoints broken as written, in 85 repos; of 754 names looked up in CoreDNS, 580 private, 149 public address and 25 NXDOMAIN as written, all 754 private with the fix",
+      projectDesc:
+        "Go · Terraform / Bicep · CoreDNS · Azure Private Link. Checks before deploy that each Azure private endpoint resolves to its private IP: the right private DNS zone from Microsoft's 93-row table, linked to the network that actually does the lookup (hub-and-spoke included), not shadowed, with something writing the record. Then it proves each answer in real CoreDNS servers built from the configuration, as written and with the suggested fix. On 2,998 public Terraform and Bicep units (4,205 endpoints): 151 of the 623 it could fully decide are broken as written, in 85 repos (149 names public, 25 NXDOMAIN); with the fix, all 754 names resolve privately; 3,343 come back can't tell, with the reason.",
+      footerLink: [
+        ...source("privatelink-dns-lint"),
+        writeUp(
+          "https://medium.com/@harshitnagila555/151-of-623-do-your-azure-private-endpoints-actually-resolve-privately-7865b9bd0b51"
+        )
+      ]
+    },
+    {
       projectName: "sigverify-conformance",
       kind: "tool",
       hue: "plum",
@@ -1021,6 +1054,14 @@ const blogSection = {
 // Scheduled: content/SCHEDULE_WAVE2.md (re-check each title once it is live).
 // repo: a DevOps tool's repo links its tool page; any other repo links GitHub.
 const articles = [
+  {
+    title:
+      "151 of 623: Do Your Azure Private Endpoints Actually Resolve Privately?",
+    url: "https://medium.com/@harshitnagila555/151-of-623-do-your-azure-private-endpoints-actually-resolve-privately-7865b9bd0b51",
+    date: "2026-12-23",
+    publishAt: "2026-12-22T19:34:00Z",
+    repo: "privatelink-dns-lint"
+  },
   {
     title: "5.5% Recall, 1 Real Change Hidden: Filtering Azure What-If Noise",
     url: "https://medium.com/@harshitnagila555/5-5-recall-1-real-change-hidden-filtering-azure-what-if-noise-d10904c1a71d",
