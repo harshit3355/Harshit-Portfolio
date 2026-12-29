@@ -1452,6 +1452,15 @@ const upstreamContributions = {
     },
     {
       group: "Observability and CI",
+      project: "Logdy",
+      repo: "logdyhq/logdy-core",
+      number: 177,
+      merged: "Dec 2026",
+      change:
+        "A host named in `--cors-origin` can open Logdy by name instead of getting `host not allowed`. Every other name is still refused, to stop DNS rebinding."
+    },
+    {
+      group: "Observability and CI",
       project: "redis_exporter",
       repo: "oliver006/redis_exporter",
       number: 1223,
