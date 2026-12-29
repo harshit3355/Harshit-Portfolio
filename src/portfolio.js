@@ -1372,6 +1372,26 @@ const upstreamContributions = {
       tags: ["Kubernetes"],
       project: "kor",
       repo: "yonahd/kor",
+      number: 706,
+      merged: "Dec 2026",
+      change:
+        "A Job that was suspended and then resumed is no longer reported as unused, or deleted with `--delete`, while it is running."
+    },
+    {
+      group: "Kubernetes",
+      tags: ["Kubernetes"],
+      project: "kor",
+      repo: "yonahd/kor",
+      number: 707,
+      merged: "Dec 2026",
+      change:
+        "Looks at all EndpointSlices of a Service before calling it unused, so a dual-stack Service with one empty slice is no longer reported or deleted."
+    },
+    {
+      group: "Kubernetes",
+      tags: ["Kubernetes"],
+      project: "kor",
+      repo: "yonahd/kor",
       number: 652,
       merged: "Nov 2026",
       change:
