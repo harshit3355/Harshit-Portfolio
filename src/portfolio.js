@@ -1304,7 +1304,7 @@ const upstreamContributions = {
   title: "Open source",
   subtitle:
     "Fixes I've had merged into other projects, reviewed and accepted by their maintainers.",
-  total: "50+ merged in total",
+  total: "70+ merged in total",
   fullListUrl:
     "https://github.com/harshit3355/harshit3355#-upstream-open-source-contributions",
   pullRequests: [
