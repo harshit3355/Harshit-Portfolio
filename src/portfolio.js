@@ -1463,11 +1463,38 @@ const upstreamContributions = {
       group: "Observability and CI",
       project: "redis_exporter",
       repo: "oliver006/redis_exporter",
+      number: 1252,
+      merged: "Dec 2026",
+      change:
+        "Runs every Lua script even when one of them fails. Before, one error stopped the rest, in random order, so healthy metrics came and went."
+    },
+    {
+      group: "Observability and CI",
+      project: "redis_exporter",
+      repo: "oliver006/redis_exporter",
+      number: 1253,
+      merged: "Dec 2026",
+      change:
+        "A search index that fails `FT.INFO`, for example because the user may not read it, no longer hides the metrics of the indexes after it."
+    },
+    {
+      group: "Observability and CI",
+      project: "redis_exporter",
+      repo: "oliver006/redis_exporter",
       number: 1223,
       issue: 1222, // reported first, then fixed
       merged: "Nov 2026",
       change:
         "Stops the Redis password leaking into the scrape-error metric when the address can't be parsed."
+    },
+    {
+      group: "Observability and CI",
+      project: "vfox",
+      repo: "version-fox/vfox",
+      number: 1277,
+      merged: "Dec 2026",
+      change:
+        "The release job fails when a package upload to Gemfury fails, instead of passing with the package missing."
     },
     {
       group: "Observability and CI",
