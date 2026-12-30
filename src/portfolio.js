@@ -1392,10 +1392,40 @@ const upstreamContributions = {
       tags: ["Kubernetes"],
       project: "kor",
       repo: "yonahd/kor",
+      number: 711,
+      merged: "Dec 2026",
+      change:
+        "A ClusterRole that reaches a used one through several levels of aggregation is no longer reported as unused, or deleted with `--delete`."
+    },
+    {
+      group: "Kubernetes",
+      tags: ["Kubernetes"],
+      project: "kor",
+      repo: "yonahd/kor",
       number: 652,
       merged: "Nov 2026",
       change:
         "Looks up RoleBinding ServiceAccount subjects in their own namespace."
+    },
+    {
+      group: "Kubernetes",
+      tags: ["Kubernetes"],
+      project: "helm-dashboard",
+      repo: "komodorio/helm-dashboard",
+      number: 797,
+      merged: "Dec 2026",
+      change:
+        "An install whose hook never finishes ends after 5 minutes. Before, it never ended and blocked the list of releases until a restart."
+    },
+    {
+      group: "Kubernetes",
+      tags: ["Kubernetes"],
+      project: "helm-dashboard",
+      repo: "komodorio/helm-dashboard",
+      number: 795,
+      merged: "Dec 2026",
+      change:
+        "Saves the index of a new repository in the configured cache, so its charts open right away instead of failing with “Repo index is corrupt or missing”."
     },
     {
       group: "Kubernetes",
@@ -1423,6 +1453,15 @@ const upstreamContributions = {
       merged: "Dec 2026",
       change:
         "The folder-copy and Terraform file search helpers no longer return nothing when the folder sits under a hidden directory, such as `~/.cache/project`."
+    },
+    {
+      group: "Terraform and IaC",
+      project: "pyinfra",
+      repo: "pyinfra-dev/pyinfra",
+      number: 2299,
+      merged: "Dec 2026",
+      change:
+        "`files.block` quotes its input, so a line in the text it writes can no longer end the shell command and run as one."
     },
     {
       group: "Terraform and IaC",
@@ -1486,6 +1525,23 @@ const upstreamContributions = {
       merged: "Nov 2026",
       change:
         "Stops the Redis password leaking into the scrape-error metric when the address can't be parsed."
+    },
+    {
+      group: "Observability and CI",
+      project: "vfox",
+      repo: "version-fox/vfox",
+      number: 1281,
+      merged: "Dec 2026",
+      change:
+        "Adds `vfox latest`, which shows the version `install` would pick, without installing it."
+    },
+    {
+      group: "Observability and CI",
+      project: "vfox",
+      repo: "version-fox/vfox",
+      number: 1278,
+      merged: "Dec 2026",
+      change: "`vfox current --long` names the file that selects each version."
     },
     {
       group: "Observability and CI",
