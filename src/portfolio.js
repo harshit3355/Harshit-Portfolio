@@ -1304,7 +1304,7 @@ const upstreamContributions = {
   title: "Open source",
   subtitle:
     "Fixes I've had merged into other projects, reviewed and accepted by their maintainers.",
-  total: "70+ merged in total",
+  total: "100+ merged in total",
   fullListUrl:
     "https://github.com/harshit3355/harshit3355#-upstream-open-source-contributions",
   pullRequests: [
@@ -1402,6 +1402,36 @@ const upstreamContributions = {
       tags: ["Kubernetes"],
       project: "kor",
       repo: "yonahd/kor",
+      number: 709,
+      merged: "Dec 2026",
+      change:
+        "A CRD whose instances can't be listed, for example because of missing permissions, is no longer reported as unused."
+    },
+    {
+      group: "Kubernetes",
+      tags: ["Kubernetes"],
+      project: "kor",
+      repo: "yonahd/kor",
+      number: 726,
+      merged: "Dec 2026",
+      change:
+        "A VolumeAttachment is no longer reported as unused while its volume is still attached to a node."
+    },
+    {
+      group: "Kubernetes",
+      tags: ["Kubernetes"],
+      project: "kor",
+      repo: "yonahd/kor",
+      number: 710,
+      merged: "Dec 2026",
+      change:
+        "A ServiceAccount that is only bound in other namespaces is no longer reported as unused, or deleted with `--delete`."
+    },
+    {
+      group: "Kubernetes",
+      tags: ["Kubernetes"],
+      project: "kor",
+      repo: "yonahd/kor",
       number: 652,
       merged: "Nov 2026",
       change:
@@ -1432,9 +1462,39 @@ const upstreamContributions = {
       tags: ["Kubernetes"],
       project: "helm-dashboard",
       repo: "komodorio/helm-dashboard",
+      number: 798,
+      merged: "Dec 2026",
+      change:
+        "Shows the logs of a failed Helm test, which usually say why it failed. Before, they were only shown when the test passed."
+    },
+    {
+      group: "Kubernetes",
+      tags: ["Kubernetes"],
+      project: "helm-dashboard",
+      repo: "komodorio/helm-dashboard",
       number: 775,
       merged: "Nov 2026",
       change: "Reports health for Pods that are Running, Succeeded or Failed."
+    },
+    {
+      group: "Kubernetes",
+      tags: ["Kubernetes"],
+      project: "k8sgpt",
+      repo: "k8sgpt-ai/k8sgpt",
+      number: 2107,
+      merged: "Dec 2026",
+      change:
+        "The Log analyzer also reads the logs of sidecar containers, such as a service mesh proxy or a log shipper."
+    },
+    {
+      group: "Kubernetes",
+      tags: ["Kubernetes"],
+      project: "k8sgpt",
+      repo: "k8sgpt-ai/k8sgpt",
+      number: 2106,
+      merged: "Dec 2026",
+      change:
+        "`k8sgpt auth update` keeps the saved temperature instead of resetting it to 0.7."
     },
     {
       group: "Terraform and IaC",
@@ -1444,6 +1504,15 @@ const upstreamContributions = {
       merged: "Dec 2026",
       change:
         "`tflint --recursive` no longer inspects nothing and exits 0 when the `--chdir` base directory starts with a dot."
+    },
+    {
+      group: "Terraform and IaC",
+      project: "tflint",
+      repo: "terraform-linters/tflint",
+      number: 2768,
+      merged: "Dec 2026",
+      change:
+        "Loads `terraform.tfvars.json` automatically, as Terraform does, so rules see the configured values and not the defaults."
     },
     {
       group: "Terraform and IaC",
@@ -1462,6 +1531,42 @@ const upstreamContributions = {
       merged: "Dec 2026",
       change:
         "`files.block` quotes its input, so a line in the text it writes can no longer end the shell command and run as one."
+    },
+    {
+      group: "Terraform and IaC",
+      project: "sops",
+      repo: "getsops/sops",
+      number: 2499,
+      merged: "Dec 2026",
+      change:
+        "`sops encrypt` and `sops edit` no longer drop `--encryption-context` when the AWS KMS key comes from `.sops.yaml`."
+    },
+    {
+      group: "Terraform and IaC",
+      project: "sops",
+      repo: "getsops/sops",
+      number: 2494,
+      merged: "Dec 2026",
+      change:
+        "`sops updatekeys` no longer saves a file that nobody can decrypt when the rule for it has no keys."
+    },
+    {
+      group: "Terraform and IaC",
+      project: "sops",
+      repo: "getsops/sops",
+      number: 2498,
+      merged: "Dec 2026",
+      change:
+        "`sops updatekeys` and `sops groups` follow the decryption order, so a local age key is tried before a remote Vault key."
+    },
+    {
+      group: "Terraform and IaC",
+      project: "sops",
+      repo: "getsops/sops",
+      number: 2495,
+      merged: "Dec 2026",
+      change:
+        "`sops publish --recursive` with a single file keeps its name instead of uploading it as `.`."
     },
     {
       group: "Terraform and IaC",
@@ -1490,6 +1595,68 @@ const upstreamContributions = {
       change: "`setup email restrict add send` applies on all ports."
     },
     {
+      group: "Containers",
+      project: "Dozzle",
+      repo: "amir20/dozzle",
+      number: 6018,
+      merged: "Dec 2026",
+      change:
+        "An alert to a webhook that has moved is reported as failed. Before, it was lost and shown as sent."
+    },
+    {
+      group: "Containers",
+      project: "Dozzle",
+      repo: "amir20/dozzle",
+      number: 6017,
+      merged: "Dec 2026",
+      change:
+        "The rules of a deleted destination no longer send their alerts to a new one after a restart."
+    },
+    {
+      group: "Containers",
+      project: "Dozzle",
+      repo: "amir20/dozzle",
+      number: 6019,
+      merged: "Dec 2026",
+      change:
+        "Shows the new memory and CPU limits right after `docker update`, without a restart."
+    },
+    {
+      group: "Containers",
+      project: "Dozzle",
+      repo: "amir20/dozzle",
+      number: 6022,
+      merged: "Dec 2026",
+      change:
+        "Over MCP, a user with a filter only sees the hosts they have containers on."
+    },
+    {
+      group: "Containers",
+      project: "Dozzle",
+      repo: "amir20/dozzle",
+      number: 6029,
+      merged: "Dec 2026",
+      change:
+        "A container that is paused when Dozzle starts gets its CPU and memory values once it runs again."
+    },
+    {
+      group: "Containers",
+      project: "Dozzle",
+      repo: "amir20/dozzle",
+      number: 6030,
+      merged: "Dec 2026",
+      change:
+        "When the logs of a container on an agent can't be read, Dozzle shows the error and no longer says that the container stopped."
+    },
+    {
+      group: "Containers",
+      project: "Dozzle",
+      repo: "amir20/dozzle",
+      number: 6032,
+      merged: "Dec 2026",
+      change: "A custom header can set the content type of an alert webhook."
+    },
+    {
       group: "Observability and CI",
       project: "Logdy",
       repo: "logdyhq/logdy-core",
@@ -1497,6 +1664,59 @@ const upstreamContributions = {
       merged: "Dec 2026",
       change:
         "A host named in `--cors-origin` can open Logdy by name instead of getting `host not allowed`. Every other name is still refused, to stop DNS rebinding."
+    },
+    {
+      group: "Observability and CI",
+      project: "Logdy",
+      repo: "logdyhq/logdy-core",
+      number: 178,
+      merged: "Dec 2026",
+      change:
+        "Following the systemd journal works again. Before, it showed nothing."
+    },
+    {
+      group: "Observability and CI",
+      project: "Logdy",
+      repo: "logdyhq/logdy-core",
+      number: 180,
+      merged: "Dec 2026",
+      change:
+        "A rotated log file is not read a second time when its new name matches the pattern too."
+    },
+    {
+      group: "Observability and CI",
+      project: "Logdy",
+      repo: "logdyhq/logdy-core",
+      number: 179,
+      merged: "Dec 2026",
+      change: "Loads the last line of a file that does not end with a newline."
+    },
+    {
+      group: "Observability and CI",
+      project: "Glances",
+      repo: "nicolargo/glances",
+      number: 4094,
+      merged: "Dec 2026",
+      change:
+        "The cloud plugin shows EC2 instances that require IMDSv2. Before, it showed nothing for them."
+    },
+    {
+      group: "Observability and CI",
+      project: "Glances",
+      repo: "nicolargo/glances",
+      number: 4096,
+      merged: "Dec 2026",
+      change:
+        "Reports every engine core of a multi-core Rockchip chip, such as the RK3588."
+    },
+    {
+      group: "Observability and CI",
+      project: "Woodpecker CI",
+      repo: "woodpecker-ci/woodpecker",
+      number: 7838,
+      merged: "Dec 2026",
+      change:
+        "`woodpecker-cli exec` uses `--repo` and the two previous-deployment flags instead of ignoring them."
     },
     {
       group: "Observability and CI",
