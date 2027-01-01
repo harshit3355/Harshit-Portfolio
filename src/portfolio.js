@@ -1432,6 +1432,16 @@ const upstreamContributions = {
       tags: ["Kubernetes"],
       project: "kor",
       repo: "yonahd/kor",
+      number: 738,
+      merged: "Jan 2027",
+      change:
+        "Tells a Role and a ClusterRole with the same name apart, so one that is in use no longer hides an unused one."
+    },
+    {
+      group: "Kubernetes",
+      tags: ["Kubernetes"],
+      project: "kor",
+      repo: "yonahd/kor",
       number: 652,
       merged: "Nov 2026",
       change:
@@ -1485,6 +1495,16 @@ const upstreamContributions = {
       merged: "Dec 2026",
       change:
         "The Log analyzer also reads the logs of sidecar containers, such as a service mesh proxy or a log shipper."
+    },
+    {
+      group: "Kubernetes",
+      tags: ["Kubernetes"],
+      project: "k8sgpt",
+      repo: "k8sgpt-ai/k8sgpt",
+      number: 2108,
+      merged: "Jan 2027",
+      change:
+        "A Prometheus that reads its scrape configurations from `scrape_config_files` is no longer reported as having none."
     },
     {
       group: "Kubernetes",
@@ -1567,6 +1587,15 @@ const upstreamContributions = {
       merged: "Dec 2026",
       change:
         "`sops publish --recursive` with a single file keeps its name instead of uploading it as `.`."
+    },
+    {
+      group: "Terraform and IaC",
+      project: "sops",
+      repo: "getsops/sops",
+      number: 2500,
+      merged: "Dec 2026",
+      change:
+        "`sops exec-env` warns when a file has more than one document. It only uses the first one, and that was silent before."
     },
     {
       group: "Terraform and IaC",
